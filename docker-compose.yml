@@ -1,0 +1,37 @@
+name: healthtech
+
+services:
+  db:
+    image: postgres:16.15
+    container_name: healthtech-db
+
+    environment:
+      POSTGRES_USER: healthtech
+      POSTGRES_DB: healthtech
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+
+    ports:
+      - "127.0.0.1:5436:5432"
+
+    cpus: 1.0
+    mem_limit: 1g
+
+    command:
+      - postgres
+      - -c
+      - shared_buffers=128MB
+
+    working_dir: /lab
+
+    volumes:
+      - healthtech_pgdata:/var/lib/postgresql/data
+      - ./M04_Resources:/lab:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U healthtech -d healthtech"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  healthtech_pgdata:
