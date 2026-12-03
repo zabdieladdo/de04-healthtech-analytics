@@ -8,6 +8,12 @@ import subprocess
 from decimal import Decimal
 from pathlib import Path
 
+from q04_streaming import (
+    stream_rows,
+    attribute_bills,
+    flag_duplicates,
+)
+
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / "sql/baseline/q04_monthly_revenue.sql"
 ZERO = Decimal("0.00")
@@ -157,39 +163,31 @@ def main():
         """
     )
 
-    encounters = fetch(
-        args.database,
-        """
-        SELECT encounter_id, specialty_id
-        FROM clinical.encounters;
-        """
-    )
-
-    bills = fetch(
+    source = fetch(
         args.database,
         """
         SELECT
-            billing_id,
-            encounter_id,
-            charge_amount,
-            paid_amount,
-            payer_type,
-            billed_at,
-            payment_status,
-            payer_type IS NULL AS payer_is_null,
-            payment_status IS NULL AS status_is_null
+            (SELECT COUNT(*) FROM clinical.encounters)
+                AS encounter_count,
+            (SELECT COUNT(DISTINCT encounter_id)
+             FROM clinical.encounters)
+                AS distinct_encounters,
+            COUNT(*) AS billing_count,
+            COUNT(DISTINCT billing_id) AS distinct_bills,
+            COUNT(*) FILTER (
+                WHERE billed_at IS NULL
+                   OR charge_amount IS NULL
+                   OR paid_amount IS NULL
+            ) AS incomplete_bills,
+            MIN(billed_at) AS first_date,
+            MAX(billed_at) AS last_date
         FROM clinical.billing;
         """
-    )
+    )[0]
 
     specialty_names = {
         r["specialty_id"]: r["specialty_name"]
         for r in specialties
-    }
-
-    encounter_specialties = {
-        r["encounter_id"]: r["specialty_id"]
-        for r in encounters
     }
 
     check(
@@ -199,34 +197,32 @@ def main():
 
     check(
         "Unique encounter identifiers",
-        len(encounters) == len(encounter_specialties)
+        int(source["encounter_count"])
+        == int(source["distinct_encounters"])
     )
 
     check(
         "Unique billing identifiers",
-        len(bills) == len({r["billing_id"] for r in bills})
+        int(source["billing_count"])
+        == int(source["distinct_bills"])
     )
 
     check(
         "Expected source billing count",
-        len(bills) == 136612 * args.factor
+        int(source["billing_count"]) == 136612 * args.factor
     )
 
     check(
         "Billing dates and amounts complete",
-        bool(bills) and all(
-            r["billed_at"]
-            and r["charge_amount"]
-            and r["paid_amount"]
-            for r in bills
-        )
+        int(source["billing_count"]) > 0
+        and int(source["incomplete_bills"]) == 0
     )
 
     if not all(CHECKS):
         raise SystemExit("Source prerequisites failed")
 
-    first = min(r["billed_at"] for r in bills)[:7] + "-01"
-    last = max(r["billed_at"] for r in bills)[:7] + "-01"
+    first = source["first_date"][:7] + "-01"
+    last = source["last_date"][:7] + "-01"
 
     months = month_range(first, last)
 
@@ -249,76 +245,75 @@ def main():
 
     print("\n=== 2. INDEPENDENT PYTHON AGGREGATION ===")
 
-    seen_payloads = set()
+    encounter_sql = """
+        COPY (
+            SELECT encounter_id, specialty_id
+            FROM clinical.encounters
+            ORDER BY encounter_id
+        ) TO STDOUT WITH (FORMAT csv, HEADER true);
+    """
 
-    bills.sort(key=lambda r: int(r["billing_id"]))
+    billing_sql = """
+        COPY (
+            SELECT
+                billing_id,
+                encounter_id,
+                charge_amount,
+                paid_amount,
+                payer_type,
+                billed_at,
+                payment_status,
+                payer_type IS NULL AS payer_is_null,
+                payment_status IS NULL AS status_is_null
+            FROM clinical.billing
+            ORDER BY encounter_id NULLS LAST, billing_id
+        ) TO STDOUT WITH (FORMAT csv, HEADER true);
+    """
 
-    for row in bills:
-        charge = Decimal(row["charge_amount"])
-        paid = Decimal(row["paid_amount"])
-        month = row["billed_at"][:7] + "-01"
+    processed_bills = 0
 
-        encounter_id = row["encounter_id"]
-        specialty = ""
-        reason = None
+    with stream_rows(args.database, encounter_sql) as encounters:
+        with stream_rows(args.database, billing_sql) as bills:
 
-        if not encounter_id:
-            reason = "missing_encounter_records"
+            attributed = attribute_bills(
+                encounters, bills, specialty_names
+            )
 
-        elif encounter_id not in encounter_specialties:
-            reason = "orphan_encounter_records"
+            for (
+                row,
+                specialty,
+                reason,
+                charge,
+                paid,
+                duplicate,
+            ) in flag_duplicates(attributed):
 
-        else:
-            candidate = encounter_specialties[encounter_id]
+                processed_bills += 1
+                month = row["billed_at"][:7] + "-01"
+                group = reference[(month, specialty)]
 
-            if not candidate:
-                reason = "missing_specialty_records"
+                group["billing_records"] += 1
+                group["total_charged"] += charge
+                group["total_paid"] += paid
 
-            elif candidate not in specialty_names:
-                reason = "unmapped_specialty_records"
+                monthly_source[month]["billing_records"] += 1
+                monthly_source[month]["total_charged"] += charge
+                monthly_source[month]["total_paid"] += paid
 
-            else:
-                specialty = candidate
+                if reason is not None:
+                    group[reason] += 1
 
-        group = reference[(month, specialty)]
+                if duplicate:
+                    group["suspected_excess_records"] += 1
+                    group["suspected_excess_charges"] += charge
+                    group["suspected_excess_payments"] += paid
 
-        payer = (
-            None if row["payer_is_null"] == "t"
-            else row["payer_type"]
+    if processed_bills != int(source["billing_count"]):
+        raise RuntimeError(
+            "Streamed billing count differs from source count"
         )
 
-        status = (
-            None if row["status_is_null"] == "t"
-            else row["payment_status"]
-        )
-
-        payload = (
-            encounter_id,
-            charge,
-            paid,
-            payer,
-            row["billed_at"],
-            status,
-        )
-
-        duplicate = payload in seen_payloads
-        seen_payloads.add(payload)
-
-        group["billing_records"] += 1
-        group["total_charged"] += charge
-        group["total_paid"] += paid
-
-        monthly_source[month]["billing_records"] += 1
-        monthly_source[month]["total_charged"] += charge
-        monthly_source[month]["total_paid"] += paid
-
-        if reason is not None:
-            group[reason] += 1
-
-        if duplicate:
-            group["suspected_excess_records"] += 1
-            group["suspected_excess_charges"] += charge
-            group["suspected_excess_payments"] += paid
+    print(f"Streamed billing records: {processed_bills}")
 
     for group in reference.values():
         group["charge_payment_difference"] = (
