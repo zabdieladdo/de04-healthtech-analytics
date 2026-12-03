@@ -1,0 +1,29 @@
+=== Q01 VALIDATION: healthtech, factor=1 ===
+Encounter total: 138688 | Expected: 138688 | PASS
+Unmatched encounter total: 95 | Expected: 95 | PASS
+Months: 24 | Expected: 24 | PASS
+Specialties: 12 | Expected: 12 | PASS
+Visit categories: 3 | Expected: 3 | PASS
+Duplicate groups: 0 | Expected: 0 | PASS
+Missing group keys: 0 | Expected: 0 | PASS
+Referenced patients exceed encounters: 0 | Expected: 0 | PASS
+Matched patients exceed referenced patients: 0 | Expected: 0 | PASS
+Incorrect patient gap: 0 | Expected: 0 | PASS
+Gap exceeds unmatched encounters: 0 | Expected: 0 | PASS
+outpatient encounter total: 80676 | Expected: 80676 | PASS
+inpatient encounter total: 29470 | Expected: 29470 | PASS
+emergency encounter total: 28542 | Expected: 28542 | PASS
+Grouped patient gap: 95
+Permitted range: 92 to 95
+Grouped gap within bounds: True | Expected: True | PASS
+Full reporting grid: 864 | Expected: 864 | PASS
+Empty reporting groups: 0 | Expected: 0 | PASS
+Independent referenced patients: 40598 | Expected: 40598 | PASS
+Independent matched patients: 40506 | Expected: 40506 | PASS
+Independent patient gap: 92 | Expected: 92 | PASS
+
+=== DECISION IMPACT ===
+Affected groups: 88
+Maximum group gap: 2
+
+Q01 VALIDATION: PASS

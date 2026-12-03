@@ -1,0 +1,165 @@
+=== 1. INDEPENDENT DECIMAL VALIDATION ===
+=== 1. INDEPENDENT SOURCE EXTRACTION ===
+PASS | 12 unique specialty identifiers
+PASS | Unique encounter identifiers
+PASS | Unique billing identifiers
+PASS | Expected source billing count
+PASS | Billing dates and amounts complete
+
+=== 2. INDEPENDENT PYTHON AGGREGATION ===
+
+=== 3. BASELINE GRID VALIDATION ===
+PASS | 24 reporting months
+PASS | Expected billing month boundaries
+PASS | 13 specialty categories
+PASS | 312 reporting rows
+PASS | Unique reporting keys
+PASS | Complete reporting grid
+PASS | Specialty names match source
+
+=== 4. EXACT CELL-LEVEL COMPARISON ===
+PASS | Exact cell equality: billing_records
+PASS | Exact cell equality: total_charged
+PASS | Exact cell equality: total_paid
+PASS | Exact cell equality: charge_payment_difference
+PASS | Exact cell equality: suspected_excess_records
+PASS | Exact cell equality: suspected_excess_charges
+PASS | Exact cell equality: suspected_excess_payments
+PASS | Exact cell equality: hypothetical_dedup_records
+PASS | Exact cell equality: hypothetical_dedup_charges
+PASS | Exact cell equality: hypothetical_dedup_payments
+PASS | Exact cell equality: missing_encounter_records
+PASS | Exact cell equality: orphan_encounter_records
+PASS | Exact cell equality: missing_specialty_records
+PASS | Exact cell equality: unmapped_specialty_records
+
+=== 5. SOURCE RECONCILIATION ===
+PASS | Exact source reconciliation: billing_records
+PASS | Exact source reconciliation: total_charged
+PASS | Exact source reconciliation: total_paid
+PASS | Monthly reconciliation: 2024-09-01
+PASS | Monthly reconciliation: 2024-10-01
+PASS | Monthly reconciliation: 2024-11-01
+PASS | Monthly reconciliation: 2024-12-01
+PASS | Monthly reconciliation: 2025-01-01
+PASS | Monthly reconciliation: 2025-02-01
+PASS | Monthly reconciliation: 2025-03-01
+PASS | Monthly reconciliation: 2025-04-01
+PASS | Monthly reconciliation: 2025-05-01
+PASS | Monthly reconciliation: 2025-06-01
+PASS | Monthly reconciliation: 2025-07-01
+PASS | Monthly reconciliation: 2025-08-01
+PASS | Monthly reconciliation: 2025-09-01
+PASS | Monthly reconciliation: 2025-10-01
+PASS | Monthly reconciliation: 2025-11-01
+PASS | Monthly reconciliation: 2025-12-01
+PASS | Monthly reconciliation: 2026-01-01
+PASS | Monthly reconciliation: 2026-02-01
+PASS | Monthly reconciliation: 2026-03-01
+PASS | Monthly reconciliation: 2026-04-01
+PASS | Monthly reconciliation: 2026-05-01
+PASS | Monthly reconciliation: 2026-06-01
+PASS | Monthly reconciliation: 2026-07-01
+PASS | Monthly reconciliation: 2026-08-01
+
+=== 6. EXPECTED SCALING TOTALS ===
+PASS | billing_records: actual=136612, expected=136612
+PASS | total_charged: actual=265274207.01, expected=265274207.01
+PASS | total_paid: actual=183612932.65, expected=183612932.65
+PASS | charge_payment_difference: actual=81661274.36, expected=81661274.36
+PASS | suspected_excess_records: actual=420, expected=420
+PASS | suspected_excess_charges: actual=872820.60, expected=872820.60
+PASS | suspected_excess_payments: actual=596784.22, expected=596784.22
+PASS | hypothetical_dedup_records: actual=136192, expected=136192
+PASS | hypothetical_dedup_charges: actual=264401386.41, expected=264401386.41
+PASS | hypothetical_dedup_payments: actual=183016148.43, expected=183016148.43
+PASS | missing_encounter_records: actual=0, expected=0
+PASS | orphan_encounter_records: actual=311, expected=311
+PASS | missing_specialty_records: actual=0, expected=0
+PASS | unmapped_specialty_records: actual=0, expected=0
+
+=== 7. UNATTRIBUTED RECONCILIATION ===
+PASS | 24 Unattributed reporting cells
+PASS | Unattributed billing_records: actual=311, expected=311
+PASS | Unattributed total_charged: actual=636177.56, expected=636177.56
+PASS | Unattributed total_paid: actual=0.00, expected=0.00
+PASS | Unattributed suspected_excess_records: actual=1, expected=1
+PASS | Unattributed suspected_excess_charges: actual=2705.77, expected=2705.77
+PASS | Unattributed suspected_excess_payments: actual=0.00, expected=0.00
+
+=== 8. INTERNAL ACCOUNTING IDENTITIES ===
+PASS | Charge-payment differences reconcile
+PASS | Hypothetical record counts reconcile
+PASS | Hypothetical monetary amounts reconcile
+PASS | Attribution reasons reconcile
+
+RESULT: 78/78 independent checks passed
+Financial arithmetic: exact Decimal
+Reporting groups validated: 312
+Group-level metric comparisons: 4368
+Evidence saved: dev_notes/evidence/final_regression/q04/independent_validated.csv
+INDEPENDENT VALIDATION PASSED
+PASS | Independent validator passed
+
+=== 2. JOIN-GRAIN RECONCILIATION ===
+PASS | Encounter keys unique
+PASS | Specialty keys unique
+PASS | Join preserves every billing record exactly once
+PASS | Charges preserved through join
+PASS | Payments preserved through join
+
+=== 3. EXECUTE BOTH REPORTING POLICIES ===
+PASS | Both policies produce 312 unique reporting cells
+PASS | Both policies have identical reporting keys
+PASS | Default policy equals explicit as_recorded
+PASS | Policy labels are correct
+PASS | Only policy label and headline fields may change
+PASS | As-recorded policy: headline_billing_records
+PASS | Net policy: headline_billing_records
+PASS | As-recorded policy: headline_charges
+PASS | Net policy: headline_charges
+PASS | As-recorded policy: headline_payments
+PASS | Net policy: headline_payments
+
+=== 4. ATTRIBUTION RECONCILIATION ===
+PASS | 288 named specialty cells and 24 Unattributed cells
+PASS | Attributed billing_records: actual=136301, expected=136301
+PASS | Attributed total_charged: actual=264638029.45, expected=264638029.45
+PASS | Attributed total_paid: actual=183612932.65, expected=183612932.65
+PASS | Attributed suspected_excess_records: actual=419, expected=419
+PASS | Attributed suspected_excess_charges: actual=870114.83, expected=870114.83
+PASS | Attributed suspected_excess_payments: actual=596784.22, expected=596784.22
+PASS | missing_encounter_records: actual=0, expected=0
+PASS | orphan_encounter_records: actual=311, expected=311
+PASS | missing_specialty_records: actual=0, expected=0
+PASS | unmapped_specialty_records: actual=0, expected=0
+PASS | Named specialties have no attribution failures
+PASS | Every Unattributed bill has exactly one failure reason
+
+=== 5. GOLDEN REGRESSION AND SCALING ===
+PASS | Golden contains 312 unique reporting cells
+PASS | Golden reporting grid unchanged
+PASS | Golden specialty names unchanged
+PASS | Golden scaling: billing_records x 1
+PASS | Golden scaling: total_charged x 1
+PASS | Golden scaling: total_paid x 1
+PASS | Golden scaling: charge_payment_difference x 1
+PASS | Golden scaling: suspected_excess_records x 1
+PASS | Golden scaling: suspected_excess_charges x 1
+PASS | Golden scaling: suspected_excess_payments x 1
+PASS | Golden scaling: hypothetical_dedup_records x 1
+PASS | Golden scaling: hypothetical_dedup_charges x 1
+PASS | Golden scaling: hypothetical_dedup_payments x 1
+PASS | Golden scaling: missing_encounter_records x 1
+PASS | Golden scaling: orphan_encounter_records x 1
+PASS | Golden scaling: missing_specialty_records x 1
+PASS | Golden scaling: unmapped_specialty_records x 1
+PASS | Golden scaling: headline_billing_records x 1
+PASS | Golden scaling: headline_charges x 1
+PASS | Golden scaling: headline_payments x 1
+
+=== 6. FINAL RESULT ===
+RESULT: 50/50 contract checks passed
+Financial arithmetic: exact Decimal
+Reporting groups: 312
+CONTRACT VALIDATION PASSED

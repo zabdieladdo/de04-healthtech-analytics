@@ -1,0 +1,19 @@
+Creating scratch database: healthtech_q04_test_81586_6555
+PASS | Positive control
+PASS | Zero-valued reporting categories
+PASS | missing_encounter_records
+PASS | orphan_encounter_records
+PASS | missing_specialty_records
+PASS | unmapped_specialty_records
+PASS | Negative charge preserved
+PASS | Duplicate group of 2: both policies
+PASS | Duplicate group of 3: both policies
+PASS | Zero-activity month preserved
+PASS | empty_billing
+PASS | invalid_policy
+PASS | missing_billed_at
+PASS | missing_charge_amount
+PASS | missing_paid_amount
+RESULT: 15/15 synthetic tests passed
+ALL Q04 SYNTHETIC TESTS PASSED
+PASS: Scratch database removed: healthtech_q04_test_81586_6555

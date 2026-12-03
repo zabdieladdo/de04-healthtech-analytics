@@ -1,0 +1,43 @@
+BEGIN
+=== 1. CODE FORMATTING ===
+ source_table | raw_distinct_codes | normalized_distinct_codes | surrounding_spaces | lowercase_rows | whitespace_rows | possible_combined_codes
+--------------+--------------------+---------------------------+--------------------+----------------+-----------------+-------------------------
+ diagnoses    |                 37 |                        37 |                  0 |              0 |               0 |                       0
+ procedures   |                 15 |                        15 |                  0 |              0 |               0 |                       0
+(2 rows)
+
+=== 2. CODE DESCRIPTION CONSISTENCY ===
+ source_table | code | source_rows | distinct_descriptions | missing_descriptions
+--------------+------+-------------+-----------------------+----------------------
+(0 rows)
+
+=== 3. COVERAGE BY VISIT TYPE ===
+ visit_type | total_encounters | both_present | diagnoses_only | procedures_only | neither_present
+------------+------------------+--------------+----------------+-----------------+-----------------
+ emergency  |            28542 |        17400 |          10885 |               0 |             257
+ inpatient  |            29470 |        18516 |          10684 |               0 |             270
+ outpatient |            80676 |        48620 |          29777 |               0 |            2279
+(3 rows)
+
+=== 4. NAIVE VS DISTINCT COMBINATION COUNTS ===
+ observed_code_combinations | naive_total | distinct_total | excess_combination_counts | affected_combinations | largest_combination_gap | inflation_pct
+----------------------------+-------------+----------------+---------------------------+-----------------------+-------------------------+---------------
+                        555 |      237018 |         235126 |                      1892 |                   384 |                      13 |        0.8047
+(1 row)
+
+=== 5. LARGEST COMBINATION COUNT DIFFERENCES ===
+ icd10_code | cpt_code | naive_count | distinct_encounter_count | excess_count
+------------+----------+-------------+--------------------------+--------------
+ J18.9      | 36415    |         771 |                      758 |           13
+ A09        | 80053    |         787 |                      775 |           12
+ C50.911    | 99213    |         757 |                      745 |           12
+ O80        | 90837    |         850 |                      838 |           12
+ D57.1      | 71046    |         745 |                      734 |           11
+ I10        | 27130    |         820 |                      809 |           11
+ I10        | 85025    |         803 |                      792 |           11
+ J18.9      | 90471    |         716 |                      705 |           11
+ N39.0      | 99285    |         711 |                      700 |           11
+ O80        | 71046    |         757 |                      746 |           11
+(10 rows)
+
+COMMIT

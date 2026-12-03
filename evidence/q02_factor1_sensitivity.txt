@@ -1,0 +1,57 @@
+Support share: 0.01
+Eligible pairs: 3
+Ineligible pairs: 297
+Smallest combination count: 710
+Database: healthtech
+Scale factor: 1
+Minimum lift support: 846
+
+PASS | Combination rows
+PASS | Diagnosis identifiers
+PASS | Procedure identifiers
+PASS | Unique combination keys
+PASS | No missing combination keys
+PASS | All-diagnosis triples
+PASS | Primary triples
+PASS | Eligible population
+PASS | Positive combination counts
+PASS | Primary count within total
+PASS | Joint count within diagnosis marginal
+PASS | Joint count within procedure marginal
+PASS | Primary marginal within diagnosis marginal
+PASS | Primary count within primary marginal
+PASS | Marginals within population
+PASS | Leading combination
+PASS | Leading frequency
+PASS | Leading primary frequency
+PASS | Leading lift
+PASS | Leading primary lift
+PASS | Lift formula
+PASS | Primary lift formula
+PASS | Support formula
+PASS | Minimum support rule
+PASS | Frequency ordering
+PASS | Frequency rank sequence
+PASS | Primary rank sequence
+PASS | Lift rank sequence
+PASS | Ineligible pairs have no lift rank
+PASS | Independent combination coverage
+PASS | Independent all-count agreement
+PASS | Independent primary-count agreement
+PASS | SQL support threshold
+PASS | Eligible rank presence
+PASS | Sensitivity: three eligible pairs
+PASS | Sensitivity: 297 ineligible pairs
+PASS | Sensitivity: excluded ranks are null
+PASS | Independent eligible population
+PASS | Independent diagnosis marginal coverage
+PASS | Independent diagnosis marginals
+PASS | Independent primary diagnosis marginals
+PASS | Independent procedure marginal coverage
+PASS | Independent procedure marginals
+PASS | Golden keys and frequency ordering
+PASS | Golden scaled counts and marginals
+PASS | Golden invariant metrics
+
+46/46 checks passed
+Output: dev_notes/evidence/q02_factor1_sensitivity.csv

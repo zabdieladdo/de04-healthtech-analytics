@@ -1,0 +1,49 @@
+Pager usage is off.
+Timing is on.
+BEGIN
+Time: 0.201 ms
+=== F01: DEPARTMENT REFERENCE COVERAGE ===
+ total_encounters | missing_department | unmatched_department | matched_department
+------------------+--------------------+----------------------+--------------------
+           138688 |              57434 |                    0 |              81254
+(1 row)
+
+Time: 24.151 ms
+=== F07: MUTUALLY EXCLUSIVE DATE QUALITY ===
+ visit_type | total_encounters | missing_discharge | invalid_chronology | valid_chronology | missing_admission
+------------+------------------+-------------------+--------------------+------------------+-------------------
+ emergency  |            28542 |               115 |                 37 |            28390 |                 0
+ inpatient  |            29470 |               450 |                 41 |            28979 |                 0
+ outpatient |            80676 |                 0 |                102 |            80574 |                 0
+            |           138688 |               565 |                180 |           137943 |                 0
+(4 rows)
+
+Time: 27.699 ms
+=== F07: EARLIER INPATIENT MISSINGNESS ===
+ earlier_missing_inpatient | unmatched_patient | matched_expired | hypothetical_indexes
+---------------------------+-------------------+-----------------+----------------------
+                       312 |                 0 |               5 |                  307
+(1 row)
+
+Time: 12.689 ms
+=== F13: POSITIVE-CHARGE SETTLEMENT BY STATUS ===
+ payment_status | positive_charge_bills | fully_paid | partially_paid | unpaid | overpaid | other | fully_paid_pct | partially_paid_pct | unpaid_pct
+----------------+-----------------------+------------+----------------+--------+----------+-------+----------------+--------------------+------------
+ outstanding    |                 27422 |       9004 |          13546 |   4858 |       14 |     0 |          32.83 |              49.40 |      17.72
+ paid           |                 54052 |      17759 |          27209 |   9047 |       37 |     0 |          32.86 |              50.34 |      16.74
+ partially_paid |                 27911 |       8910 |          14069 |   4570 |      362 |     0 |          31.92 |              50.41 |      16.37
+ written_off    |                 27086 |       8923 |          13599 |   4541 |       23 |     0 |          32.94 |              50.21 |      16.77
+(4 rows)
+
+Time: 61.077 ms
+=== F20: CLINICAL COVERAGE ===
+ has_diagnosis | has_procedure | has_bill | encounters
+---------------+---------------+----------+------------
+ f             | f             | f        |       2806
+ t             | f             | t        |      51346
+ t             | t             | t        |      84536
+(3 rows)
+
+Time: 722.242 ms
+COMMIT
+Time: 48.738 ms
