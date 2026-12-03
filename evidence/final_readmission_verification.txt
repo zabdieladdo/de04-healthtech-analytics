@@ -1,0 +1,20 @@
+=== ONCOLOGY: PLANNED INCLUDED ===
+specialty_id,specialty,is_network_total,observation_cutoff,include_planned,headline_numerator,headline_denominator,headline_rate_pct,headline_rank,headline_ci_lower_pct,headline_ci_upper_pct,b_all_numerator,b_all_denominator,b_all_rate_pct,b_all_rank,b_excl_numerator,b_excl_denominator,b_excl_rate_pct,b_excl_rank,planned_exclusion_delta_pp,c_numerator,c_denominator,c_rate_pct,a_numerator,a_denominator,a_rate_pct
+108,Oncology,0,2026-08-31,t,822,3669,22.4039,1,21.0840,23.7816,822,3669,22.4039,1,169,2724,6.2041,4,-16.1998,1485,3669,40.4742,3985,14571,27.3488
+
+=== ONCOLOGY: PLANNED EXCLUDED ===
+specialty_id,specialty,is_network_total,observation_cutoff,include_planned,headline_numerator,headline_denominator,headline_rate_pct,headline_rank,headline_ci_lower_pct,headline_ci_upper_pct,b_all_numerator,b_all_denominator,b_all_rate_pct,b_all_rank,b_excl_numerator,b_excl_denominator,b_excl_rate_pct,b_excl_rank,planned_exclusion_delta_pp,c_numerator,c_denominator,c_rate_pct,a_numerator,a_denominator,a_rate_pct
+108,Oncology,0,2026-08-31,f,169,2724,6.2041,4,5.3584,7.1732,822,3669,22.4039,1,169,2724,6.2041,4,-16.1998,1485,3669,40.4742,3985,14571,27.3488
+
+=== EXPIRED DISCHARGE RESULTS ===
+dev_notes/evidence/q03_temporal_analysis.log:108: disposition_all           | expired                                 |        2566 |       722 |    28.1372
+dev_notes/evidence/q03_temporal_analysis.log:114: disposition_inpatient     | expired                                 |         565 |       187 |    33.0973
+dev_notes/evidence/q03_sensitivity_analysis.log:13: 01_sensitivity              | A      | include_expired                              |      132249 |     32471 |  24.5529 |   0.0709 | Oncology > General Surgery > General Medicine [changed]
+dev_notes/evidence/q03_sensitivity_analysis.log:21: 01_sensitivity              | B      | include_expired                              |       27815 |      2251 |   8.0928 |  -0.0650 | Oncology > General Surgery > Cardiology [unchanged]
+dev_notes/evidence/q03_sensitivity_analysis.log:29: 01_sensitivity              | C      | include_expired                              |       27815 |      8595 |  30.9006 |   0.0455 | Oncology > General Surgery > Orthopaedics [unchanged]
+dev_notes/evidence/q03_sensitivity_analysis.log:73: 04_disposition              | B      | expired                                      |         565 |        28 |   4.9558 |          | Day-zero indexes: 9
+dev_notes/evidence/q03_sensitivity_analysis.log:79: 04_disposition              | C      | expired                                      |         565 |       187 |  33.0973 |          | Day-zero indexes: 11
+
+=== MISSING DISCHARGE BOUNDS ===
+87: 06_missing_discharge_bounds | B      | Lower bound                                  |       27557 |      2223 |   8.0669 |          | Added hypothetical indexes: 307
+88: 06_missing_discharge_bounds | B      | Upper bound                                  |       27557 |      2530 |   9.1810 |          | Added hypothetical indexes: 307

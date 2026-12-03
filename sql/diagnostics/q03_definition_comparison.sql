@@ -1,3 +1,9 @@
+-- HISTORICAL DIAGNOSTIC EXPERIMENT
+-- Expensive correlated lookups.
+-- Not recommended for routine reporting or scaled runs.
+-- Use q03_temporal_analysis.sql for diagnostic comparison
+-- and ../baseline/q03_readmission_rates.sql for reporting.
+
 BEGIN READ ONLY;
 
 \echo === 1. ELIGIBILITY WATERFALL ===

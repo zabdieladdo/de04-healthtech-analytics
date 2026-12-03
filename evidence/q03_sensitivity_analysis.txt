@@ -1,0 +1,93 @@
+Timing is on.
+BEGIN
+Time: 0.147 ms
+SET
+Time: 0.174 ms
+           section           | metric |                   category                   | denominator | numerator | rate_pct | delta_pp |                           detail
+-----------------------------+--------+----------------------------------------------+-------------+-----------+----------+----------+------------------------------------------------------------
+ 01_sensitivity              | A      | baseline                                     |      129683 |     31749 |  24.4820 |   0.0000 | Oncology > General Surgery > Cardiology [unchanged]
+ 01_sensitivity              | A      | combined                                     |      117097 |     29325 |  25.0433 |   0.5613 | General Surgery > General Medicine > Pulmonology [changed]
+ 01_sensitivity              | A      | day_zero                                     |      129683 |     32981 |  25.4320 |   0.9500 | Oncology > General Surgery > Pulmonology [changed]
+ 01_sensitivity              | A      | exclude_planned                              |      124924 |     30114 |  24.1059 |  -0.3761 | General Surgery > Cardiology > General Medicine [changed]
+ 01_sensitivity              | A      | exclude_transfers                            |      121856 |     29837 |  24.4855 |   0.0035 | Oncology > General Surgery > General Medicine [changed]
+ 01_sensitivity              | A      | include_expired                              |      132249 |     32471 |  24.5529 |   0.0709 | Oncology > General Surgery > General Medicine [changed]
+ 01_sensitivity              | A      | include_orphans                              |      129769 |     31749 |  24.4658 |  -0.0162 | Oncology > General Surgery > Cardiology [unchanged]
+ 01_sensitivity              | A      | incomplete_followup                          |      135172 |     32441 |  23.9998 |  -0.4822 | Oncology > General Surgery > Cardiology [unchanged]
+ 01_sensitivity              | B      | baseline                                     |       27250 |      2223 |   8.1578 |   0.0000 | Oncology > General Surgery > Cardiology [unchanged]
+ 01_sensitivity              | B      | combined                                     |       23931 |      1684 |   7.0369 |  -1.1209 | General Surgery > Orthopaedics > Psychiatry [changed]
+ 01_sensitivity              | B      | day_zero                                     |       27250 |      2502 |   9.1817 |   1.0239 | Oncology > General Surgery > Pulmonology [changed]
+ 01_sensitivity              | B      | exclude_planned                              |       25554 |      1517 |   5.9364 |  -2.2213 | General Surgery > Orthopaedics > Cardiology [changed]
+ 01_sensitivity              | B      | exclude_transfers                            |       25627 |      2135 |   8.3311 |   0.1733 | Oncology > General Surgery > Orthopaedics [changed]
+ 01_sensitivity              | B      | include_expired                              |       27815 |      2251 |   8.0928 |  -0.0650 | Oncology > General Surgery > Cardiology [unchanged]
+ 01_sensitivity              | B      | include_orphans                              |       27271 |      2223 |   8.1515 |  -0.0063 | Oncology > General Surgery > Cardiology [unchanged]
+ 01_sensitivity              | B      | incomplete_followup                          |       28370 |      2257 |   7.9556 |  -0.2022 | Oncology > General Surgery > Cardiology [unchanged]
+ 01_sensitivity              | C      | baseline                                     |       27250 |      8408 |  30.8550 |   0.0000 | Oncology > General Surgery > Orthopaedics [unchanged]
+ 01_sensitivity              | C      | combined                                     |       23931 |      7304 |  30.5211 |  -0.3340 | General Surgery > Pulmonology > Orthopaedics [changed]
+ 01_sensitivity              | C      | day_zero                                     |       27250 |      8722 |  32.0073 |   1.1523 | Oncology > General Surgery > Pulmonology [changed]
+ 01_sensitivity              | C      | exclude_planned                              |       25554 |      7478 |  29.2635 |  -1.5915 | General Surgery > Orthopaedics > Pulmonology [changed]
+ 01_sensitivity              | C      | exclude_transfers                            |       25627 |      7939 |  30.9790 |   0.1240 | Oncology > Orthopaedics > General Surgery [changed]
+ 01_sensitivity              | C      | include_expired                              |       27815 |      8595 |  30.9006 |   0.0455 | Oncology > General Surgery > Orthopaedics [unchanged]
+ 01_sensitivity              | C      | include_orphans                              |       27271 |      8408 |  30.8313 |  -0.0238 | Oncology > General Surgery > Orthopaedics [unchanged]
+ 01_sensitivity              | C      | incomplete_followup                          |       28370 |      8569 |  30.2044 |  -0.6506 | Oncology > General Surgery > Pulmonology [changed]
+ 02_specialty_baseline       | A      | Cardiology                                   |        8519 |      2085 |  24.4747 |          | Rank 3; Wilson 95%: 23.57 to 25.40
+ 02_specialty_baseline       | A      | Emergency Medicine                           |       11259 |      2688 |  23.8742 |          | Rank 9; Wilson 95%: 23.10 to 24.67
+ 02_specialty_baseline       | A      | General Medicine                             |       15225 |      3716 |  24.4072 |          | Rank 4; Wilson 95%: 23.73 to 25.10
+ 02_specialty_baseline       | A      | General Surgery                              |        6974 |      1763 |  25.2796 |          | Rank 2; Wilson 95%: 24.27 to 26.31
+ 02_specialty_baseline       | A      | Nephrology                                   |       11359 |      2676 |  23.5584 |          | Rank 12; Wilson 95%: 22.79 to 24.35
+ 02_specialty_baseline       | A      | Neurology                                    |        8573 |      2029 |  23.6673 |          | Rank 11; Wilson 95%: 22.78 to 24.58
+ 02_specialty_baseline       | A      | Obstetrics and Gynaecology                   |        9108 |      2182 |  23.9570 |          | Rank 7; Wilson 95%: 23.09 to 24.84
+ 02_specialty_baseline       | A      | Oncology                                     |       14571 |      3985 |  27.3488 |          | Rank 1; Wilson 95%: 26.63 to 28.08
+ 02_specialty_baseline       | A      | Orthopaedics                                 |        9958 |      2366 |  23.7598 |          | Rank 10; Wilson 95%: 22.93 to 24.61
+ 02_specialty_baseline       | A      | Paediatrics                                  |       12420 |      3022 |  24.3317 |          | Rank 5; Wilson 95%: 23.59 to 25.09
+ 02_specialty_baseline       | A      | Psychiatry                                   |       10497 |      2513 |  23.9402 |          | Rank 8; Wilson 95%: 23.13 to 24.77
+ 02_specialty_baseline       | A      | Pulmonology                                  |       11220 |      2724 |  24.2781 |          | Rank 6; Wilson 95%: 23.49 to 25.08
+ 02_specialty_baseline       | B      | Cardiology                                   |        1740 |       111 |   6.3793 |          | Rank 3; Wilson 95%: 5.32 to 7.63
+ 02_specialty_baseline       | B      | Emergency Medicine                           |        2226 |       131 |   5.8850 |          | Rank 8; Wilson 95%: 4.98 to 6.94
+ 02_specialty_baseline       | B      | General Medicine                             |        3190 |       187 |   5.8621 |          | Rank 9; Wilson 95%: 5.10 to 6.73
+ 02_specialty_baseline       | B      | General Surgery                              |        1482 |        99 |   6.6802 |          | Rank 2; Wilson 95%: 5.52 to 8.07
+ 02_specialty_baseline       | B      | Nephrology                                   |        2320 |       136 |   5.8621 |          | Rank 10; Wilson 95%: 4.98 to 6.89
+ 02_specialty_baseline       | B      | Neurology                                    |        1720 |       103 |   5.9884 |          | Rank 7; Wilson 95%: 4.96 to 7.21
+ 02_specialty_baseline       | B      | Obstetrics and Gynaecology                   |        1867 |       101 |   5.4097 |          | Rank 11; Wilson 95%: 4.47 to 6.53
+ 02_specialty_baseline       | B      | Oncology                                     |        3669 |       822 |  22.4039 |          | Rank 1; Wilson 95%: 21.08 to 23.78
+ 02_specialty_baseline       | B      | Orthopaedics                                 |        2054 |       130 |   6.3291 |          | Rank 4; Wilson 95%: 5.36 to 7.47
+ 02_specialty_baseline       | B      | Paediatrics                                  |        2559 |       130 |   5.0801 |          | Rank 12; Wilson 95%: 4.29 to 6.00
+ 02_specialty_baseline       | B      | Psychiatry                                   |        2120 |       130 |   6.1321 |          | Rank 6; Wilson 95%: 5.19 to 7.23
+ 02_specialty_baseline       | B      | Pulmonology                                  |        2303 |       143 |   6.2093 |          | Rank 5; Wilson 95%: 5.29 to 7.27
+ 02_specialty_baseline       | C      | Cardiology                                   |        1740 |       486 |  27.9310 |          | Rank 12; Wilson 95%: 25.87 to 30.09
+ 02_specialty_baseline       | C      | Emergency Medicine                           |        2226 |       665 |  29.8742 |          | Rank 6; Wilson 95%: 28.01 to 31.81
+ 02_specialty_baseline       | C      | General Medicine                             |        3190 |       956 |  29.9687 |          | Rank 5; Wilson 95%: 28.40 to 31.58
+ 02_specialty_baseline       | C      | General Surgery                              |        1482 |       456 |  30.7692 |          | Rank 2; Wilson 95%: 28.47 to 33.17
+ 02_specialty_baseline       | C      | Nephrology                                   |        2320 |       687 |  29.6121 |          | Rank 7; Wilson 95%: 27.79 to 31.50
+ 02_specialty_baseline       | C      | Neurology                                    |        1720 |       489 |  28.4302 |          | Rank 10; Wilson 95%: 26.35 to 30.61
+ 02_specialty_baseline       | C      | Obstetrics and Gynaecology                   |        1867 |       536 |  28.7092 |          | Rank 9; Wilson 95%: 26.70 to 30.80
+ 02_specialty_baseline       | C      | Oncology                                     |        3669 |      1485 |  40.4742 |          | Rank 1; Wilson 95%: 38.90 to 42.07
+ 02_specialty_baseline       | C      | Orthopaedics                                 |        2054 |       621 |  30.2337 |          | Rank 3; Wilson 95%: 28.29 to 32.26
+ 02_specialty_baseline       | C      | Paediatrics                                  |        2559 |       722 |  28.2141 |          | Rank 11; Wilson 95%: 26.50 to 29.99
+ 02_specialty_baseline       | C      | Psychiatry                                   |        2120 |       611 |  28.8208 |          | Rank 8; Wilson 95%: 26.93 to 30.79
+ 02_specialty_baseline       | C      | Pulmonology                                  |        2303 |       694 |  30.1346 |          | Rank 4; Wilson 95%: 28.29 to 32.04
+ 03_comparison_window        | B      | days_01_30                                   |       26089 |      2153 |   8.2525 |          | Same complete 60-day cohort
+ 03_comparison_window        | B      | days_31_60                                   |       26089 |      1995 |   7.6469 |          | Same complete 60-day cohort
+ 03_comparison_window        | C      | days_01_30                                   |       26089 |      8062 |  30.9019 |          | Same complete 60-day cohort
+ 03_comparison_window        | C      | days_31_60                                   |       26089 |      6227 |  23.8683 |          | Same complete 60-day cohort
+ 04_disposition              | B      | against_advice                               |        1078 |        77 |   7.1429 |          | Day-zero indexes: 10
+ 04_disposition              | B      | expired                                      |         565 |        28 |   4.9558 |          | Day-zero indexes: 9
+ 04_disposition              | B      | home                                         |       21051 |      1263 |   5.9997 |          | Day-zero indexes: 251
+ 04_disposition              | B      | home_health                                  |        1802 |        89 |   4.9390 |          | Day-zero indexes: 20
+ 04_disposition              | B      | planned_readmission                          |        1696 |       706 |  41.6274 |          | Day-zero indexes: 13
+ 04_disposition              | B      | transferred                                  |        1623 |        88 |   5.4221 |          | Day-zero indexes: 13
+ 04_disposition              | C      | against_advice                               |        1078 |       318 |  29.4991 |          | Day-zero indexes: 21
+ 04_disposition              | C      | expired                                      |         565 |       187 |  33.0973 |          | Day-zero indexes: 11
+ 04_disposition              | C      | home                                         |       21051 |      6179 |  29.3525 |          | Day-zero indexes: 409
+ 04_disposition              | C      | home_health                                  |        1802 |       512 |  28.4129 |          | Day-zero indexes: 30
+ 04_disposition              | C      | planned_readmission                          |        1696 |       930 |  54.8349 |          | Day-zero indexes: 21
+ 04_disposition              | C      | transferred                                  |        1623 |       469 |  28.8971 |          | Day-zero indexes: 20
+ 05_quality                  | B      | Indexes linked to invalid-chronology returns |       27250 |         2 |          |          | Qualifying links: 2
+ 05_quality                  | B/C    | Missing or unmapped index specialty          |       27250 |         0 |          |          | Frozen inpatient population
+ 05_quality                  | C      | Indexes linked to invalid-chronology returns |       27250 |        14 |          |          | Qualifying links: 14
+ 06_missing_discharge_bounds | B      | Lower bound                                  |       27557 |      2223 |   8.0669 |          | Added hypothetical indexes: 307
+ 06_missing_discharge_bounds | B      | Upper bound                                  |       27557 |      2530 |   9.1810 |          | Added hypothetical indexes: 307
+(81 rows)
+
+Time: 3377.792 ms (00:03.378)
+COMMIT
+Time: 0.216 ms

@@ -1,0 +1,44 @@
+=== Q02: SUPPORT THRESHOLD ===
+PASS | Q02 rejects [5]
+PASS | Q02 rejects [-0.01]
+PASS | Q02 rejects [1.01]
+PASS | Q02 rejects [NaN]
+PASS | Q02 rejects [Infinity]
+PASS | Q02 rejects [-Infinity]
+PASS | Q02 rejects [abc]
+PASS | Q02 rejects []
+PASS | Q02 accepts [0]
+PASS | Q02 accepts [0.001]
+PASS | Q02 accepts [0.01]
+PASS | Q02 accepts [1]
+PASS | Q02 default parameter
+
+=== Q03: PLANNED ADMISSION POLICY ===
+PASS | Q03 rejects include_planned=[invalid]
+PASS | Q03 rejects include_planned=[2]
+PASS | Q03 rejects include_planned=[]
+PASS | Q03 accepts include_planned=[true]
+PASS | Q03 accepts include_planned=[false]
+
+=== Q03: OBSERVATION CUTOFF ===
+PASS | Q03 rejects observation_cutoff=[invalid]
+PASS | Q03 rejects observation_cutoff=[2026-02-30]
+PASS | Q03 rejects observation_cutoff=[infinity]
+PASS | Q03 rejects observation_cutoff=[-infinity]
+PASS | Q03 rejects observation_cutoff=[]
+PASS | Q03 accepts valid observation cutoff
+PASS | Q03 default parameters
+
+=== Q04: DUPLICATE POLICY ===
+PASS | Q04 rejects duplicate_policy=[invalid]
+PASS | Q04 rejects duplicate_policy=[NET]
+PASS | Q04 rejects duplicate_policy=[]
+PASS | Q04 accepts duplicate_policy=[as_recorded]
+PASS | Q04 accepts duplicate_policy=[net]
+PASS | Q04 default policy
+
+=== FINAL RESULT ===
+Passed: 31
+Failed: 0
+Total: 31
+ALL REPORTING PARAMETER TESTS PASSED

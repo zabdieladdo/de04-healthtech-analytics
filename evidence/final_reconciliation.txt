@@ -1,0 +1,34 @@
+Pager usage is off.
+Timing is on.
+BEGIN
+Time: 0.139 ms
+=== 1. SPECIALTY AND PROVIDER BILLING RECONCILIATION ===
+   attribution_group    | encounters | without_bill | with_one_bill | with_multiple_bills | billed_encounters | billing_records | additional_bills |   charges
+------------------------+------------+--------------+---------------+---------------------+-------------------+-----------------+------------------+--------------
+ specialty_agreement    |     137051 |         2772 |        133864 |                 415 |            134279 |          134694 |              415 | 261457824.00
+ specialty_disagreement |       1397 |           28 |          1365 |                   4 |              1369 |            1373 |                4 |   2821752.55
+ unmatched_provider     |        240 |            6 |           234 |                   0 |               234 |             234 |                0 |    358452.90
+(3 rows)
+
+Time: 613.616 ms
+=== 2. ORPHAN PATIENT IDENTIFIERS ===
+ orphan_encounters | distinct_orphan_patient_ids | missing_patient_ids
+-------------------+-----------------------------+---------------------
+                95 |                          92 |                   0
+(1 row)
+
+Time: 69.623 ms
+=== 3. Q03 SEQUENTIAL ELIGIBILITY WATERFALL ===
+ stage |         population         | records | change_from_previous
+-------+----------------------------+---------+----------------------
+     1 | All inpatient encounters   |   29470 |
+     2 | Valid discharge chronology |   28979 |                 -491
+     3 | Matched patients           |   28956 |                  -23
+     4 | Complete 30-day follow-up  |   27815 |                -1141
+     5 | Non-expired indexes        |   27250 |                 -565
+     6 | Non-planned indexes        |   25554 |                -1696
+(6 rows)
+
+Time: 65.936 ms
+COMMIT
+Time: 0.151 ms

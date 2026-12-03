@@ -1,0 +1,64 @@
+Timing is on.
+BEGIN
+Time: 0.200 ms
+=== 1. STATUS VERSUS ACTUAL AMOUNTS ===
+ payment_status | records | negative_charge | unpaid_positive_charge | partially_paid_positive_charge | fully_paid_positive_charge | overpaid_positive_charge
+----------------+---------+-----------------+------------------------+--------------------------------+----------------------------+--------------------------
+ outstanding    |   27444 |              22 |                   4858 |                          13546 |                       9004 |                       14
+ paid           |   54113 |              61 |                   9047 |                          27209 |                      17759 |                       37
+ partially_paid |   27947 |              36 |                   4570 |                          14069 |                       8910 |                      362
+ written_off    |   27108 |              22 |                   4541 |                          13599 |                       8923 |                       23
+(4 rows)
+
+Time: 54.496 ms
+=== 2. FINANCIAL IMPACT OF AMOUNT ANOMALIES ===
+ amount_category | records |   charges    |  payments   | difference
+-----------------+---------+--------------+-------------+-------------
+ partially_paid  |   68423 | 133388749.78 | 95552331.14 | 37836418.64
+ fully_paid      |   44596 |  86896909.28 | 86896909.28 |        0.00
+ unpaid          |   23016 |  44588611.51 |        0.00 | 44588611.51
+ overpayment     |     436 |    697917.74 |   953350.32 |  -255432.58
+ negative_charge |     141 |   -297981.30 |   210341.91 |  -508323.21
+(5 rows)
+
+Time: 111.346 ms
+=== 3. BILLING RECORDS PER ENCOUNTER ===
+ bill_count | referenced_encounters | billing_records |   charges    |   payments
+------------+-----------------------+-----------------+--------------+--------------
+          1 |                135770 |          135770 | 263525546.05 | 182419364.21
+          2 |                   421 |             842 |   1748660.96 |   1193568.44
+(2 rows)
+
+Time: 146.647 ms
+=== 4. POTENTIAL EXACT PAYLOAD DUPLICATES ===
+ duplicate_groups | affected_records | excess_copies | hypothetical_charge_adjustment | hypothetical_payment_adjustment
+------------------+------------------+---------------+--------------------------------+---------------------------------
+              420 |              840 |           420 |                      872820.60 |                       596784.22
+(1 row)
+
+Time: 119.743 ms
+=== 5. ENCOUNTER BILLING COVERAGE ===
+ clinical_encounters | encounters_without_billing | encounters_with_one_bill | encounters_with_multiple_bills | matched_billing_records
+---------------------+----------------------------+--------------------------+--------------------------------+-------------------------
+              138688 |                       2806 |                   135463 |                            419 |                  136301
+(1 row)
+
+Time: 120.268 ms
+=== 6. BILLING DATE ATTRIBUTION ===
+ date_relationship | billing_records |   charges    |   payments   | minimum_day_gap | maximum_day_gap
+-------------------+-----------------+--------------+--------------+-----------------+-----------------
+ same_month        |          136301 | 264638029.45 | 183612932.65 |               0 |               0
+(1 row)
+
+Time: 153.562 ms
+=== 7. SPECIALTY ATTRIBUTION SENSITIVITY ===
+ attribution_relationship | billing_records |   charges    |   payments
+--------------------------+-----------------+--------------+--------------
+ specialty_agreement      |          134694 | 261457824.00 | 181402260.73
+ specialty_disagreement   |            1373 |   2821752.55 |   1947545.03
+ unmatched_provider       |             234 |    358452.90 |    263126.89
+(3 rows)
+
+Time: 121.925 ms
+COMMIT
+Time: 0.261 ms
