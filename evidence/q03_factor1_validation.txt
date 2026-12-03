@@ -1,0 +1,110 @@
+PASS | included: 13 output rows
+PASS | included: one network total
+PASS | included: 12 specialty rows
+PASS | included: unique groups
+PASS | included: valid specialty keys
+PASS | included: correct parameter
+PASS | included: observation cutoff
+PASS | included: expected b_all_numerator
+PASS | included: reconciled b_all_numerator
+PASS | included: expected b_all_denominator
+PASS | included: reconciled b_all_denominator
+PASS | included: expected b_excl_numerator
+PASS | included: reconciled b_excl_numerator
+PASS | included: expected b_excl_denominator
+PASS | included: reconciled b_excl_denominator
+PASS | included: expected c_numerator
+PASS | included: reconciled c_numerator
+PASS | included: expected c_denominator
+PASS | included: reconciled c_denominator
+PASS | included: expected a_numerator
+PASS | included: reconciled a_numerator
+PASS | included: expected a_denominator
+PASS | included: reconciled a_denominator
+PASS | included: valid b_all counts
+PASS | included: correct b_all rate
+PASS | included: valid b_excl counts
+PASS | included: correct b_excl rate
+PASS | included: valid c counts
+PASS | included: correct c rate
+PASS | included: valid a counts
+PASS | included: correct a rate
+PASS | included: valid headline counts
+PASS | included: correct headline rate
+PASS | included: excluded population is subset
+PASS | included: B subset of C; C subset of A
+PASS | included: selected headline numerator
+PASS | included: selected headline denominator
+PASS | included: selected headline rate_pct
+PASS | included: correct headline ranks
+PASS | included: correct b_all ranks
+PASS | included: correct b_excl ranks
+PASS | included: planned exclusion delta
+PASS | included: Wilson lower interval
+PASS | included: Wilson upper interval
+PASS | included: interval contains headline
+PASS | excluded: 13 output rows
+PASS | excluded: one network total
+PASS | excluded: 12 specialty rows
+PASS | excluded: unique groups
+PASS | excluded: valid specialty keys
+PASS | excluded: correct parameter
+PASS | excluded: observation cutoff
+PASS | excluded: expected b_all_numerator
+PASS | excluded: reconciled b_all_numerator
+PASS | excluded: expected b_all_denominator
+PASS | excluded: reconciled b_all_denominator
+PASS | excluded: expected b_excl_numerator
+PASS | excluded: reconciled b_excl_numerator
+PASS | excluded: expected b_excl_denominator
+PASS | excluded: reconciled b_excl_denominator
+PASS | excluded: expected c_numerator
+PASS | excluded: reconciled c_numerator
+PASS | excluded: expected c_denominator
+PASS | excluded: reconciled c_denominator
+PASS | excluded: expected a_numerator
+PASS | excluded: reconciled a_numerator
+PASS | excluded: expected a_denominator
+PASS | excluded: reconciled a_denominator
+PASS | excluded: valid b_all counts
+PASS | excluded: correct b_all rate
+PASS | excluded: valid b_excl counts
+PASS | excluded: correct b_excl rate
+PASS | excluded: valid c counts
+PASS | excluded: correct c rate
+PASS | excluded: valid a counts
+PASS | excluded: correct a rate
+PASS | excluded: valid headline counts
+PASS | excluded: correct headline rate
+PASS | excluded: excluded population is subset
+PASS | excluded: B subset of C; C subset of A
+PASS | excluded: selected headline numerator
+PASS | excluded: selected headline denominator
+PASS | excluded: selected headline rate_pct
+PASS | excluded: correct headline ranks
+PASS | excluded: correct b_all ranks
+PASS | excluded: correct b_excl ranks
+PASS | excluded: planned exclusion delta
+PASS | excluded: Wilson lower interval
+PASS | excluded: Wilson upper interval
+PASS | excluded: interval contains headline
+PASS | Policy switch preserves comparison columns
+PASS | Golden specialty groups
+PASS | Golden scaled b_all_numerator
+PASS | Golden scaled b_all_denominator
+PASS | Golden scaled b_excl_numerator
+PASS | Golden scaled b_excl_denominator
+PASS | Golden scaled c_numerator
+PASS | Golden scaled c_denominator
+PASS | Golden scaled a_numerator
+PASS | Golden scaled a_denominator
+PASS | Golden invariant b_all_rate_pct
+PASS | Golden invariant b_excl_rate_pct
+PASS | Golden invariant c_rate_pct
+PASS | Golden invariant a_rate_pct
+PASS | Golden invariant planned_exclusion_delta_pp
+PASS | Golden invariant b_all_rank
+PASS | Golden invariant b_excl_rank
+
+RESULT: 107/107 checks passed
+VALIDATION PASSED

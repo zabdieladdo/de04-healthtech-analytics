@@ -1,0 +1,122 @@
+
+=== 1. INDEPENDENT REFERENCE VALIDATION ===
+PASS | denominator: actual=26089, expected=26089
+PASS | b_01_30: actual=2153, expected=2153
+PASS | b_31_60: actual=1995, expected=1995
+PASS | c_01_30: actual=8062, expected=8062
+PASS | c_31_60: actual=6227, expected=6227
+
+=== 2. POPULATION RECONCILIATION ===
+PASS | Exactly 12 eligible specialty identifiers
+PASS | include_planned: reconciled denominator
+PASS | include_planned: reconciled b_01_30
+PASS | include_planned: reconciled b_31_60
+PASS | include_planned: reconciled c_01_30
+PASS | include_planned: reconciled c_31_60
+PASS | exclude_planned: reconciled denominator
+PASS | exclude_planned: reconciled b_01_30
+PASS | exclude_planned: reconciled b_31_60
+PASS | exclude_planned: reconciled c_01_30
+PASS | exclude_planned: reconciled c_31_60
+PASS | Network: excluded counts are subset
+PASS | Network, include_planned: valid counts
+PASS | Network, include_planned: B subset of C
+PASS | Network, exclude_planned: valid counts
+PASS | Network, exclude_planned: B subset of C
+PASS | Oncology: excluded counts are subset
+PASS | Oncology, include_planned: valid counts
+PASS | Oncology, include_planned: B subset of C
+PASS | Oncology, exclude_planned: valid counts
+PASS | Oncology, exclude_planned: B subset of C
+PASS | Other 11 specialties: excluded counts are subset
+PASS | Other 11 specialties, include_planned: valid counts
+PASS | Other 11 specialties, include_planned: B subset of C
+PASS | Other 11 specialties, exclude_planned: valid counts
+PASS | Other 11 specialties, exclude_planned: B subset of C
+
+=== 3. COMPARISON WINDOW RESULTS ===
+
+Network | include_planned | B
+  Days 01-30: 2153/26089 = 8.2525%
+  Days 31-60: 1995/26089 = 7.6469%
+  Difference: +0.6056 pp
+
+Network | include_planned | C
+  Days 01-30: 8062/26089 = 30.9019%
+  Days 31-60: 6227/26089 = 23.8683%
+  Difference: +7.0336 pp
+
+Network | exclude_planned | B
+  Days 01-30: 1455/24435 = 5.9546%
+  Days 31-60: 1487/24435 = 6.0855%
+  Difference: -0.1310 pp
+
+Network | exclude_planned | C
+  Days 01-30: 7150/24435 = 29.2613%
+  Days 31-60: 5541/24435 = 22.6765%
+  Difference: +6.5848 pp
+
+Oncology | include_planned | B
+  Days 01-30: 811/3536 = 22.9355%
+  Days 31-60: 605/3536 = 17.1097%
+  Difference: +5.8258 pp
+
+Oncology | include_planned | C
+  Days 01-30: 1441/3536 = 40.7523%
+  Days 31-60: 1071/3536 = 30.2885%
+  Difference: +10.4638 pp
+
+Oncology | exclude_planned | B
+  Days 01-30: 163/2607 = 6.2524%
+  Days 31-60: 152/2607 = 5.8305%
+  Difference: +0.4219 pp
+
+Oncology | exclude_planned | C
+  Days 01-30: 749/2607 = 28.7303%
+  Days 31-60: 574/2607 = 22.0176%
+  Difference: +6.7127 pp
+
+Other 11 specialties | include_planned | B
+  Days 01-30: 1342/22553 = 5.9504%
+  Days 31-60: 1390/22553 = 6.1633%
+  Difference: -0.2128 pp
+
+Other 11 specialties | include_planned | C
+  Days 01-30: 6621/22553 = 29.3575%
+  Days 31-60: 5156/22553 = 22.8617%
+  Difference: +6.4958 pp
+
+Other 11 specialties | exclude_planned | B
+  Days 01-30: 1292/21828 = 5.9190%
+  Days 31-60: 1335/21828 = 6.1160%
+  Difference: -0.1970 pp
+
+Other 11 specialties | exclude_planned | C
+  Days 01-30: 6401/21828 = 29.3247%
+  Days 31-60: 4967/21828 = 22.7552%
+  Difference: +6.5695 pp
+
+=== 4. PLANNED INDEX CONCENTRATION ===
+
+Network
+  Planned indexes: 1654
+  Planned share (%): 6.339836712790832
+  B days 01-30 returns: 698
+  B days 31-60 returns: 508
+
+Oncology
+  Planned indexes: 929
+  Planned share (%): 26.27262443438914
+  B days 01-30 returns: 648
+  B days 31-60 returns: 453
+
+Other 11 specialties
+  Planned indexes: 725
+  Planned share (%): 3.2146499357070013
+  B days 01-30 returns: 50
+  B days 31-60 returns: 55
+PASS | Exactly 12 comparison rows
+
+RESULT: 32/32 checks passed
+Evidence saved: dev_notes/evidence/q03_final_window_comparison.csv
+VALIDATION PASSED

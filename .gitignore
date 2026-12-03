@@ -49,3 +49,7 @@ dev_notes/
 
 # Aggregated regression test fixture
 !tests/golden/q02_factor1.csv
+
+!tests/golden/q02_factor1.csv
+
+!tests/golden/q03_factor1.csv
