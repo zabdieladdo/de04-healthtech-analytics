@@ -46,3 +46,6 @@ Thumbs.db
 
 # Private development and learning documentation
 dev_notes/
+
+# Aggregated regression test fixture
+!tests/golden/q02_factor1.csv
