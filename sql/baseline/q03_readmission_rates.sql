@@ -12,6 +12,49 @@
 
 BEGIN READ ONLY;
 
+-- Validate readmission parameters before reading clinical data.
+SELECT pg_input_is_valid(
+    :'include_planned', 'boolean'
+) AS valid_planned_policy
+\gset
+
+\if :valid_planned_policy
+\else
+    DO $$
+    BEGIN
+        RAISE EXCEPTION USING
+            ERRCODE = '22023',
+            MESSAGE = 'include_planned must be a valid boolean';
+    END;
+    $$;
+\endif
+
+SELECT pg_input_is_valid(
+    :'observation_cutoff', 'date'
+) AS valid_cutoff_type
+\gset
+
+\if :valid_cutoff_type
+    SELECT
+        isfinite(:'observation_cutoff'::date)
+        AS valid_cutoff
+    \gset
+\else
+    \set valid_cutoff false
+\endif
+
+\if :valid_cutoff
+\else
+    DO $$
+    BEGIN
+        RAISE EXCEPTION USING
+            ERRCODE = '22023',
+            MESSAGE = 'observation_cutoff must be a valid finite date';
+    END;
+    $$;
+\endif
+
+
 WITH settings AS (
     SELECT
         :'include_planned'::boolean AS include_planned,

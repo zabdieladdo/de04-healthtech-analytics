@@ -1,9 +1,38 @@
+\set ON_ERROR_STOP on
+
 \if :{?min_support_share}
 \else
 \set min_support_share 0.001
 \endif
 
 BEGIN READ ONLY;
+
+-- Validate support threshold before reading clinical data.
+SELECT pg_input_is_valid(
+    :'min_support_share', 'numeric'
+) AS valid_support_type
+\gset
+
+\if :valid_support_type
+    SELECT
+        :'min_support_share'::numeric BETWEEN 0 AND 1
+        AS valid_support
+    \gset
+\else
+    \set valid_support false
+\endif
+
+\if :valid_support
+\else
+    DO $$
+    BEGIN
+        RAISE EXCEPTION USING
+            ERRCODE = '22023',
+            MESSAGE = 'min_support_share must be numeric and between 0 and 1';
+    END;
+    $$;
+\endif
+
 
 WITH settings AS (
     SELECT :'min_support_share'::numeric AS min_support
