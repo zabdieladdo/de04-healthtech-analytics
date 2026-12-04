@@ -1,0 +1,793 @@
+
+===========================================================================
+FACTOR 1 | Q01
+===========================================================================
+Planning ms: 0.492
+Execution ms: 285.137
+Root estimated rows: 138688
+Root actual rows: 864
+Total estimated cost: 27625.95
+Shared blocks hit: 1906
+Shared blocks read: 0
+Temp blocks read: 883
+Temp blocks written: 886
+Temp read MiB: 6.898
+Temp written MiB: 6.922
+JIT present: False
+
+--- IMPORTANT PLAN NODES ---
+Aggregate: estimated=138,688, actual=864, loops=1
+  Cardinality error: 160.52x overestimate
+  Sort: estimated=138,688, actual=138,688, loops=1
+    Sort: external merge, 7064 KiB, Disk
+    Hash Join: estimated=138,688, actual=138,688, loops=1
+      Hash Join: estimated=138,688, actual=138,688, loops=1
+        Hash: estimated=12, actual=12, loops=1
+          Hash batches: 1
+          Peak memory: 9 KiB
+      Hash: estimated=40,520, actual=40,520, loops=1
+        Hash batches: 1
+        Peak memory: 1937 KiB
+
+===========================================================================
+FACTOR 1 | Q02
+===========================================================================
+Planning ms: 1.015
+Execution ms: 2407.409
+Root estimated rows: 40000
+Root actual rows: 300
+Total estimated cost: 51334226.47
+Shared blocks hit: 414750
+Shared blocks read: 0
+Temp blocks read: 6810
+Temp blocks written: 6818
+Temp read MiB: 53.203
+Temp written MiB: 53.266
+JIT present: True
+
+--- IMPORTANT PLAN NODES ---
+Sort: estimated=40,000, actual=300, loops=1
+  Cardinality error: 133.33x overestimate
+  Sort: quicksort, 73 KiB, Memory
+  Aggregate: estimated=47,288, actual=253,512, loops=1
+    Peak memory: 8241 KiB
+    Disk usage: 7304 KiB
+    Hash Join: estimated=47,288, actual=255,612, loops=1
+      Hash: estimated=37, actual=20, loops=1
+        Hash batches: 1
+        Peak memory: 9 KiB
+          Aggregate: estimated=37, actual=20, loops=1
+              Sort: estimated=37, actual=20, loops=2
+                Sort: quicksort, 25 KiB, Memory
+                Aggregate: estimated=37, actual=20, loops=2
+                  Peak memory: 24 KiB
+  Aggregate: estimated=72,773, actual=126,377, loops=1
+    Peak memory: 10545 KiB
+    Disk usage: 736 KiB
+  Hash Join: estimated=23,644, actual=84,536, loops=1
+      Aggregate: estimated=200, actual=135,882, loops=1
+        Cardinality error: 679.41x underestimate
+        Peak memory: 10305 KiB
+        Disk usage: 1608 KiB
+      Index Only Scan: estimated=1, actual=1, loops=135,882
+    Hash: estimated=200, actual=84,536, loops=1
+      Cardinality error: 422.68x underestimate
+      Hash batches: 1
+      Peak memory: 3996 KiB
+      Aggregate: estimated=200, actual=84,536, loops=1
+        Cardinality error: 422.68x underestimate
+        Peak memory: 6433 KiB
+  WindowAgg: estimated=40,000, actual=300, loops=1
+    Cardinality error: 133.33x overestimate
+    Sort: estimated=40,000, actual=300, loops=1
+      Cardinality error: 133.33x overestimate
+      Sort: quicksort, 60 KiB, Memory
+      WindowAgg: estimated=40,000, actual=300, loops=1
+        Cardinality error: 133.33x overestimate
+        Sort: estimated=40,000, actual=300, loops=1
+          Cardinality error: 133.33x overestimate
+          Sort: quicksort, 57 KiB, Memory
+          WindowAgg: estimated=40,000, actual=300, loops=1
+            Cardinality error: 133.33x overestimate
+            Sort: estimated=40,000, actual=300, loops=1
+              Cardinality error: 133.33x overestimate
+              Sort: quicksort, 55 KiB, Memory
+              Nested Loop: estimated=40,000, actual=300, loops=1
+                Cardinality error: 133.33x overestimate
+                Aggregate: estimated=1, actual=1, loops=1
+                Hash Join: estimated=40,000, actual=300, loops=1
+                  Cardinality error: 133.33x overestimate
+                  Hash Join: estimated=40,000, actual=300, loops=1
+                    Cardinality error: 133.33x overestimate
+                    Aggregate: estimated=40,000, actual=300, loops=1
+                      Cardinality error: 133.33x overestimate
+                      Peak memory: 1585 KiB
+                      Merge Join: estimated=2,034,146,166, actual=235,126, loops=1
+                        Cardinality error: 8,651.30x overestimate
+                        Sort: estimated=72,773, actual=126,377, loops=1
+                          Sort: external merge, 2728 KiB, Disk
+                        Materialize: estimated=5,590,387, actual=235,126, loops=1
+                          Cardinality error: 23.78x overestimate
+                          Merge Join: estimated=5,590,387, actual=157,179, loops=1
+                            Cardinality error: 35.57x overestimate
+                            Sort: estimated=23,644, actual=84,536, loops=1
+                              Sort: quicksort, 3073 KiB, Memory
+                            Sort: estimated=47,288, actual=253,512, loops=1
+                              Sort: external sort, 6624 KiB, Disk
+                    Hash: estimated=200, actual=20, loops=1
+                      Cardinality error: 10.00x overestimate
+                      Hash batches: 1
+                      Peak memory: 10 KiB
+                      Subquery Scan: estimated=200, actual=20, loops=1
+                        Cardinality error: 10.00x overestimate
+                        Aggregate: estimated=200, actual=20, loops=1
+                          Cardinality error: 10.00x overestimate
+                          Peak memory: 40 KiB
+                          Merge Join: estimated=5,590,387, actual=157,179, loops=1
+                            Cardinality error: 35.57x overestimate
+                            Sort: estimated=23,644, actual=84,536, loops=1
+                              Sort: quicksort, 3073 KiB, Memory
+                            Sort: estimated=47,288, actual=253,512, loops=1
+                              Sort: external sort, 6624 KiB, Disk
+                  Hash: estimated=200, actual=15, loops=1
+                    Cardinality error: 13.33x overestimate
+                    Hash batches: 1
+                    Peak memory: 9 KiB
+                    Subquery Scan: estimated=200, actual=15, loops=1
+                      Cardinality error: 13.33x overestimate
+                      Aggregate: estimated=200, actual=15, loops=1
+                        Cardinality error: 13.33x overestimate
+                        Peak memory: 40 KiB
+                        Merge Join: estimated=8,603,224, actual=126,377, loops=1
+                          Cardinality error: 68.08x overestimate
+                          Sort: estimated=23,644, actual=84,536, loops=1
+                            Sort: quicksort, 3073 KiB, Memory
+                          Materialize: estimated=72,773, actual=126,377, loops=1
+                            Sort: estimated=72,773, actual=126,377, loops=1
+                              Sort: external merge, 2728 KiB, Disk
+
+===========================================================================
+FACTOR 1 | Q03
+===========================================================================
+Planning ms: 1.509
+Execution ms: 550.64
+Root estimated rows: 201
+Root actual rows: 13
+Total estimated cost: 16669.15
+Shared blocks hit: 3423
+Shared blocks read: 0
+Temp blocks read: 1505
+Temp blocks written: 1854
+Temp read MiB: 11.758
+Temp written MiB: 14.484
+JIT present: False
+
+--- IMPORTANT PLAN NODES ---
+Sort: estimated=201, actual=13, loops=1
+  Cardinality error: 15.46x overestimate
+  Sort: quicksort, 27 KiB, Memory
+  Hash Join: estimated=15,113, actual=129,683, loops=1
+    Hash: estimated=40,520, actual=40,520, loops=1
+      Hash batches: 1
+      Peak memory: 1937 KiB
+  Subquery Scan: estimated=201, actual=13, loops=1
+    Cardinality error: 15.46x overestimate
+    WindowAgg: estimated=201, actual=13, loops=1
+      Cardinality error: 15.46x overestimate
+      Incremental Sort: estimated=201, actual=13, loops=1
+        Cardinality error: 15.46x overestimate
+        WindowAgg: estimated=201, actual=13, loops=1
+          Cardinality error: 15.46x overestimate
+          Incremental Sort: estimated=201, actual=13, loops=1
+            Cardinality error: 15.46x overestimate
+            WindowAgg: estimated=201, actual=13, loops=1
+              Cardinality error: 15.46x overestimate
+              Sort: estimated=201, actual=13, loops=1
+                Cardinality error: 15.46x overestimate
+                Sort: quicksort, 26 KiB, Memory
+                Nested Loop: estimated=201, actual=13, loops=1
+                  Cardinality error: 15.46x overestimate
+                  Hash Join: estimated=201, actual=13, loops=1
+                    Cardinality error: 15.46x overestimate
+                    Aggregate: estimated=201, actual=13, loops=1
+                      Cardinality error: 15.46x overestimate
+                      Peak memory: 40 KiB
+                      Hash Join: estimated=15,113, actual=129,683, loops=1
+                        Hash: estimated=200, actual=129,683, loops=1
+                          Cardinality error: 648.41x underestimate
+                          Hash batches: 1
+                          Peak memory: 6090 KiB
+                          Subquery Scan: estimated=200, actual=129,683, loops=1
+                            Cardinality error: 648.41x underestimate
+                            Aggregate: estimated=200, actual=129,683, loops=1
+                              Cardinality error: 648.41x underestimate
+                              Peak memory: 8257 KiB
+                              Disk usage: 3392 KiB
+                              Hash Join: estimated=15,113, actual=140,690, loops=1
+                                Hash: estimated=138,688, actual=138,688, loops=1
+                                  Hash batches: 2
+                                  Peak memory: 4802 KiB
+                    Hash: estimated=12, actual=12, loops=1
+                      Hash batches: 1
+                      Peak memory: 9 KiB
+
+===========================================================================
+FACTOR 1 | Q04
+===========================================================================
+Planning ms: 1.198
+Execution ms: 459.082
+Root estimated rows: 13000
+Root actual rows: 312
+Total estimated cost: 53331.56
+Shared blocks hit: 4094
+Shared blocks read: 0
+Temp blocks read: 922
+Temp blocks written: 925
+Temp read MiB: 7.203
+Temp written MiB: 7.227
+JIT present: False
+
+--- IMPORTANT PLAN NODES ---
+Incremental Sort: estimated=13,000, actual=312, loops=1
+  Cardinality error: 41.67x overestimate
+  Merge Join: estimated=13,000, actual=312, loops=1
+    Cardinality error: 41.67x overestimate
+    Sort: estimated=13,000, actual=312, loops=1
+      Cardinality error: 41.67x overestimate
+      Sort: quicksort, 40 KiB, Memory
+      Nested Loop: estimated=13,000, actual=312, loops=1
+        Cardinality error: 41.67x overestimate
+        Result: estimated=1,000, actual=24, loops=1
+          Cardinality error: 41.67x overestimate
+          ProjectSet: estimated=1,000, actual=24, loops=1
+            Cardinality error: 41.67x overestimate
+            Aggregate: estimated=1, actual=1, loops=1
+        Materialize: estimated=13, actual=13, loops=24
+    Sort: estimated=8,760, actual=4,044, loops=1
+      Sort: quicksort, 60 KiB, Memory
+      Subquery Scan: estimated=8,760, actual=312, loops=1
+        Cardinality error: 28.08x overestimate
+        Aggregate: estimated=8,760, actual=312, loops=1
+          Cardinality error: 28.08x overestimate
+          Peak memory: 721 KiB
+          Hash Join: estimated=136,612, actual=136,612, loops=1
+            Hash Join: estimated=136,612, actual=136,612, loops=1
+              WindowAgg: estimated=136,612, actual=136,612, loops=1
+                Sort: estimated=136,612, actual=136,612, loops=1
+                  Sort: external merge, 7376 KiB, Disk
+              Hash: estimated=138,688, actual=138,688, loops=1
+                Hash batches: 1
+                Peak memory: 7466 KiB
+            Hash: estimated=12, actual=12, loops=1
+              Hash batches: 1
+              Peak memory: 9 KiB
+
+===========================================================================
+FACTOR 4 | Q01
+===========================================================================
+Planning ms: 0.555
+Execution ms: 1327.754
+Root estimated rows: 315360
+Root actual rows: 864
+Total estimated cost: 119062.58
+Shared blocks hit: 1746
+Shared blocks read: 5888
+Temp blocks read: 5259
+Temp blocks written: 5271
+Temp read MiB: 41.086
+Temp written MiB: 41.18
+JIT present: True
+
+--- IMPORTANT PLAN NODES ---
+Aggregate: estimated=315,360, actual=864, loops=1
+  Cardinality error: 365.00x overestimate
+  Sort: estimated=554,752, actual=554,752, loops=1
+    Sort: external merge, 28240 KiB, Disk
+    Hash Join: estimated=554,752, actual=554,752, loops=1
+      Hash Join: estimated=554,752, actual=554,752, loops=1
+        Hash: estimated=162,080, actual=162,080, loops=1
+          Hash batches: 2
+          Peak memory: 4897 KiB
+      Hash: estimated=12, actual=12, loops=1
+        Hash batches: 1
+        Peak memory: 9 KiB
+
+===========================================================================
+FACTOR 4 | Q02
+===========================================================================
+Planning ms: 0.828
+Execution ms: 7899.494
+Root estimated rows: 40000
+Root actual rows: 300
+Total estimated cost: 3242839933.67
+Shared blocks hit: 1632036
+Shared blocks read: 27016
+Temp blocks read: 39371
+Temp blocks written: 41543
+Temp read MiB: 307.586
+Temp written MiB: 324.555
+JIT present: True
+
+--- IMPORTANT PLAN NODES ---
+Sort: estimated=40,000, actual=300, loops=1
+  Cardinality error: 133.33x overestimate
+  Sort: quicksort, 73 KiB, Memory
+  Aggregate: estimated=189,153, actual=1,014,048, loops=1
+    Peak memory: 8281 KiB
+    Disk usage: 31560 KiB
+    Hash Join: estimated=189,153, actual=1,022,448, loops=1
+      Hash: estimated=37, actual=20, loops=1
+        Hash batches: 1
+        Peak memory: 9 KiB
+          Aggregate: estimated=37, actual=20, loops=1
+              Sort: estimated=37, actual=20, loops=3
+                Sort: quicksort, 25 KiB, Memory
+                Aggregate: estimated=37, actual=20, loops=3
+                  Peak memory: 24 KiB
+  Aggregate: estimated=289,460, actual=505,508, loops=1
+    Peak memory: 10545 KiB
+    Disk usage: 11960 KiB
+  Hash Join: estimated=94,576, actual=338,144, loops=1
+      Aggregate: estimated=200, actual=543,528, loops=1
+        Cardinality error: 2,717.64x underestimate
+        Peak memory: 10305 KiB
+        Disk usage: 19832 KiB
+      Index Only Scan: estimated=1, actual=1, loops=543,528
+    Hash: estimated=200, actual=338,144, loops=1
+      Cardinality error: 1,690.72x underestimate
+      Hash batches: 2
+      Peak memory: 7997 KiB
+      Aggregate: estimated=200, actual=338,144, loops=1
+        Cardinality error: 1,690.72x underestimate
+        Peak memory: 10305 KiB
+        Disk usage: 11064 KiB
+  WindowAgg: estimated=40,000, actual=300, loops=1
+    Cardinality error: 133.33x overestimate
+    Sort: estimated=40,000, actual=300, loops=1
+      Cardinality error: 133.33x overestimate
+      Sort: quicksort, 60 KiB, Memory
+      WindowAgg: estimated=40,000, actual=300, loops=1
+        Cardinality error: 133.33x overestimate
+        Sort: estimated=40,000, actual=300, loops=1
+          Cardinality error: 133.33x overestimate
+          Sort: quicksort, 57 KiB, Memory
+          WindowAgg: estimated=40,000, actual=300, loops=1
+            Cardinality error: 133.33x overestimate
+            Sort: estimated=40,000, actual=300, loops=1
+              Cardinality error: 133.33x overestimate
+              Sort: quicksort, 55 KiB, Memory
+              Nested Loop: estimated=40,000, actual=300, loops=1
+                Cardinality error: 133.33x overestimate
+                Aggregate: estimated=1, actual=1, loops=1
+                Hash Join: estimated=40,000, actual=300, loops=1
+                  Cardinality error: 133.33x overestimate
+                  Hash Join: estimated=40,000, actual=300, loops=1
+                    Cardinality error: 133.33x overestimate
+                    Aggregate: estimated=40,000, actual=300, loops=1
+                      Cardinality error: 133.33x overestimate
+                      Peak memory: 1585 KiB
+                      Merge Join: estimated=129,456,166,938, actual=940,504, loops=1
+                        Cardinality error: 137,645.53x overestimate
+                        Sort: estimated=289,460, actual=505,508, loops=1
+                          Sort: external merge, 10944 KiB, Disk
+                        Materialize: estimated=89,446,671, actual=940,504, loops=1
+                          Cardinality error: 95.11x overestimate
+                          Merge Join: estimated=89,446,671, actual=628,716, loops=1
+                            Cardinality error: 142.27x overestimate
+                            Sort: estimated=94,576, actual=338,144, loops=1
+                              Sort: external merge, 3976 KiB, Disk
+                            Materialize: estimated=189,153, actual=1,014,048, loops=1
+                              Sort: estimated=189,153, actual=1,014,048, loops=1
+                                Sort: external merge, 22464 KiB, Disk
+                    Hash: estimated=200, actual=20, loops=1
+                      Cardinality error: 10.00x overestimate
+                      Hash batches: 1
+                      Peak memory: 10 KiB
+                      Subquery Scan: estimated=200, actual=20, loops=1
+                        Cardinality error: 10.00x overestimate
+                        Aggregate: estimated=200, actual=20, loops=1
+                          Cardinality error: 10.00x overestimate
+                          Peak memory: 40 KiB
+                          Merge Join: estimated=89,446,671, actual=628,716, loops=1
+                            Cardinality error: 142.27x overestimate
+                            Sort: estimated=94,576, actual=338,144, loops=1
+                              Sort: external merge, 3976 KiB, Disk
+                            Materialize: estimated=189,153, actual=1,014,048, loops=1
+                              Sort: estimated=189,153, actual=1,014,048, loops=1
+                                Sort: external merge, 22464 KiB, Disk
+                  Hash: estimated=200, actual=15, loops=1
+                    Cardinality error: 13.33x overestimate
+                    Hash batches: 1
+                    Peak memory: 9 KiB
+                    Subquery Scan: estimated=200, actual=15, loops=1
+                      Cardinality error: 13.33x overestimate
+                      Aggregate: estimated=200, actual=15, loops=1
+                        Cardinality error: 13.33x overestimate
+                        Peak memory: 40 KiB
+                        Merge Join: estimated=136,879,845, actual=505,508, loops=1
+                          Cardinality error: 270.78x overestimate
+                          Sort: estimated=94,576, actual=338,144, loops=1
+                            Sort: external merge, 3976 KiB, Disk
+                          Materialize: estimated=289,460, actual=505,508, loops=1
+                            Sort: estimated=289,460, actual=505,508, loops=1
+                              Sort: external merge, 10944 KiB, Disk
+
+===========================================================================
+FACTOR 4 | Q03
+===========================================================================
+Planning ms: 1.251
+Execution ms: 1788.34
+Root estimated rows: 201
+Root actual rows: 13
+Total estimated cost: 77348.75
+Shared blocks hit: 2355
+Shared blocks read: 11359
+Temp blocks read: 15278
+Temp blocks written: 16776
+Temp read MiB: 119.359
+Temp written MiB: 131.062
+JIT present: False
+
+--- IMPORTANT PLAN NODES ---
+Sort: estimated=201, actual=13, loops=1
+  Cardinality error: 15.46x overestimate
+  Sort: quicksort, 27 KiB, Memory
+  Hash Join: estimated=60,384, actual=518,732, loops=1
+    Hash: estimated=162,080, actual=162,080, loops=1
+      Hash batches: 2
+      Peak memory: 4897 KiB
+  Subquery Scan: estimated=201, actual=13, loops=1
+    Cardinality error: 15.46x overestimate
+    WindowAgg: estimated=201, actual=13, loops=1
+      Cardinality error: 15.46x overestimate
+      Incremental Sort: estimated=201, actual=13, loops=1
+        Cardinality error: 15.46x overestimate
+        WindowAgg: estimated=201, actual=13, loops=1
+          Cardinality error: 15.46x overestimate
+          Incremental Sort: estimated=201, actual=13, loops=1
+            Cardinality error: 15.46x overestimate
+            WindowAgg: estimated=201, actual=13, loops=1
+              Cardinality error: 15.46x overestimate
+              Sort: estimated=201, actual=13, loops=1
+                Cardinality error: 15.46x overestimate
+                Sort: quicksort, 26 KiB, Memory
+                Nested Loop: estimated=201, actual=13, loops=1
+                  Cardinality error: 15.46x overestimate
+                  Hash Join: estimated=201, actual=13, loops=1
+                    Cardinality error: 15.46x overestimate
+                    Aggregate: estimated=201, actual=13, loops=1
+                      Cardinality error: 15.46x overestimate
+                      Peak memory: 40 KiB
+                      Hash Join: estimated=60,384, actual=518,732, loops=1
+                        Hash: estimated=200, actual=518,732, loops=1
+                          Cardinality error: 2,593.66x underestimate
+                          Hash batches: 4
+                          Peak memory: 7120 KiB
+                          Subquery Scan: estimated=200, actual=518,732, loops=1
+                            Cardinality error: 2,593.66x underestimate
+                            Aggregate: estimated=200, actual=518,732, loops=1
+                              Cardinality error: 2,593.66x underestimate
+                              Peak memory: 8265 KiB
+                              Disk usage: 15536 KiB
+                              Hash Join: estimated=60,384, actual=562,760, loops=1
+                                Hash: estimated=554,752, actual=554,752, loops=1
+                                  Hash batches: 8
+                                  Peak memory: 4822 KiB
+                    Hash: estimated=12, actual=12, loops=1
+                      Hash batches: 1
+                      Peak memory: 9 KiB
+
+===========================================================================
+FACTOR 4 | Q04
+===========================================================================
+Planning ms: 2.192
+Execution ms: 1287.543
+Root estimated rows: 13000
+Root actual rows: 312
+Total estimated cost: 189970.73
+Shared blocks hit: 559349
+Shared blocks read: 7406
+Temp blocks read: 3685
+Temp blocks written: 3698
+Temp read MiB: 28.789
+Temp written MiB: 28.891
+JIT present: True
+
+--- IMPORTANT PLAN NODES ---
+Incremental Sort: estimated=13,000, actual=312, loops=1
+  Cardinality error: 41.67x overestimate
+  Merge Join: estimated=13,000, actual=312, loops=1
+    Cardinality error: 41.67x overestimate
+    Sort: estimated=13,000, actual=312, loops=1
+      Cardinality error: 41.67x overestimate
+      Sort: quicksort, 40 KiB, Memory
+      Nested Loop: estimated=13,000, actual=312, loops=1
+        Cardinality error: 41.67x overestimate
+        Result: estimated=1,000, actual=24, loops=1
+          Cardinality error: 41.67x overestimate
+          ProjectSet: estimated=1,000, actual=24, loops=1
+            Cardinality error: 41.67x overestimate
+            Aggregate: estimated=1, actual=1, loops=1
+                Aggregate: estimated=1, actual=1, loops=3
+        Materialize: estimated=13, actual=13, loops=24
+    Sort: estimated=8,760, actual=4,044, loops=1
+      Sort: quicksort, 60 KiB, Memory
+      Subquery Scan: estimated=8,760, actual=312, loops=1
+        Cardinality error: 28.08x overestimate
+        Aggregate: estimated=8,760, actual=312, loops=1
+          Cardinality error: 28.08x overestimate
+          Peak memory: 721 KiB
+          Hash Join: estimated=546,448, actual=546,448, loops=1
+            Merge Join: estimated=546,448, actual=546,448, loops=1
+              WindowAgg: estimated=546,448, actual=546,448, loops=1
+                Sort: estimated=546,448, actual=546,448, loops=1
+                  Sort: external merge, 29480 KiB, Disk
+            Hash: estimated=12, actual=12, loops=1
+              Hash batches: 1
+              Peak memory: 9 KiB
+
+===========================================================================
+FACTOR 12 | Q01
+===========================================================================
+Planning ms: 0.463
+Execution ms: 6355.346
+Root estimated rows: 315360
+Root actual rows: 864
+Total estimated cost: 364431.31
+Shared blocks hit: 1357
+Shared blocks read: 21640
+Temp blocks read: 10592
+Temp blocks written: 10628
+Temp read MiB: 82.75
+Temp written MiB: 83.031
+JIT present: True
+
+--- IMPORTANT PLAN NODES ---
+Aggregate: estimated=315,360, actual=864, loops=1
+  Cardinality error: 365.00x overestimate
+    Sort: estimated=693,440, actual=554,752, loops=3
+      Sort: external merge, 27112 KiB, Disk
+      Hash Join: estimated=693,440, actual=554,752, loops=3
+        Hash Join: estimated=693,440, actual=554,752, loops=3
+          Hash: estimated=12, actual=12, loops=3
+            Hash batches: 1
+            Peak memory: 9 KiB
+        Hash: estimated=202,600, actual=162,080, loops=3
+          Hash batches: 1
+          Peak memory: 23168 KiB
+
+===========================================================================
+FACTOR 12 | Q02
+===========================================================================
+Planning ms: 0.956
+Execution ms: 29221.245
+Root estimated rows: 40000
+Root actual rows: 300
+Total estimated cost: 84894098570.47
+Shared blocks hit: 4893605
+Shared blocks read: 83255
+Temp blocks read: 139920
+Temp blocks written: 151867
+Temp read MiB: 1093.125
+Temp written MiB: 1186.461
+JIT present: True
+
+--- IMPORTANT PLAN NODES ---
+Sort: estimated=40,000, actual=300, loops=1
+  Cardinality error: 133.33x overestimate
+  Sort: quicksort, 73 KiB, Memory
+  Aggregate: estimated=567,490, actual=3,042,144, loops=1
+    Peak memory: 8337 KiB
+    Disk usage: 96864 KiB
+    Hash Join: estimated=567,490, actual=3,067,344, loops=1
+      Hash: estimated=37, actual=20, loops=1
+        Hash batches: 1
+        Peak memory: 9 KiB
+          Aggregate: estimated=37, actual=20, loops=1
+              Sort: estimated=37, actual=20, loops=3
+                Sort: quicksort, 25 KiB, Memory
+                Aggregate: estimated=37, actual=20, loops=3
+                  Peak memory: 24 KiB
+  Aggregate: estimated=843,003, actual=1,516,524, loops=1
+    Peak memory: 10641 KiB
+    Disk usage: 47704 KiB
+  Hash Join: estimated=283,745, actual=1,014,432, loops=1
+      Aggregate: estimated=200, actual=1,630,584, loops=1
+        Cardinality error: 8,152.92x underestimate
+        Peak memory: 10561 KiB
+        Disk usage: 71944 KiB
+      Index Only Scan: estimated=1, actual=1, loops=1,630,584
+    Hash: estimated=200, actual=1,014,432, loops=1
+      Cardinality error: 5,072.16x underestimate
+      Hash batches: 8
+      Peak memory: 6512 KiB
+      Aggregate: estimated=200, actual=1,014,432, loops=1
+        Cardinality error: 5,072.16x underestimate
+        Peak memory: 10305 KiB
+        Disk usage: 33720 KiB
+  WindowAgg: estimated=40,000, actual=300, loops=1
+    Cardinality error: 133.33x overestimate
+    Sort: estimated=40,000, actual=300, loops=1
+      Cardinality error: 133.33x overestimate
+      Sort: quicksort, 60 KiB, Memory
+      WindowAgg: estimated=40,000, actual=300, loops=1
+        Cardinality error: 133.33x overestimate
+        Sort: estimated=40,000, actual=300, loops=1
+          Cardinality error: 133.33x overestimate
+          Sort: quicksort, 57 KiB, Memory
+          WindowAgg: estimated=40,000, actual=300, loops=1
+            Cardinality error: 133.33x overestimate
+            Sort: estimated=40,000, actual=300, loops=1
+              Cardinality error: 133.33x overestimate
+              Sort: quicksort, 55 KiB, Memory
+              Nested Loop: estimated=40,000, actual=300, loops=1
+                Cardinality error: 133.33x overestimate
+                Aggregate: estimated=1, actual=1, loops=1
+                Hash Join: estimated=40,000, actual=300, loops=1
+                  Cardinality error: 133.33x overestimate
+                  Hash Join: estimated=40,000, actual=300, loops=1
+                    Cardinality error: 133.33x overestimate
+                    Aggregate: estimated=40,000, actual=300, loops=1
+                      Cardinality error: 133.33x overestimate
+                      Peak memory: 1585 KiB
+                      Merge Join: estimated=3,393,560,210,434, actual=2,821,512, loops=1
+                        Cardinality error: 1,202,745.27x overestimate
+                        Sort: estimated=843,003, actual=1,516,524, loops=1
+                          Sort: external merge, 32744 KiB, Disk
+                        Materialize: estimated=805,112,250, actual=2,821,512, loops=1
+                          Cardinality error: 285.35x overestimate
+                          Merge Join: estimated=805,112,250, actual=1,886,148, loops=1
+                            Cardinality error: 426.86x overestimate
+                            Sort: estimated=283,745, actual=1,014,432, loops=1
+                              Sort: external merge, 11936 KiB, Disk
+                            Materialize: estimated=567,490, actual=3,042,144, loops=1
+                              Sort: estimated=567,490, actual=3,042,144, loops=1
+                                Sort: external merge, 67392 KiB, Disk
+                    Hash: estimated=200, actual=20, loops=1
+                      Cardinality error: 10.00x overestimate
+                      Hash batches: 1
+                      Peak memory: 10 KiB
+                      Subquery Scan: estimated=200, actual=20, loops=1
+                        Cardinality error: 10.00x overestimate
+                        Aggregate: estimated=200, actual=20, loops=1
+                          Cardinality error: 10.00x overestimate
+                          Peak memory: 40 KiB
+                          Merge Join: estimated=805,112,250, actual=1,886,148, loops=1
+                            Cardinality error: 426.86x overestimate
+                            Sort: estimated=283,745, actual=1,014,432, loops=1
+                              Sort: external merge, 11936 KiB, Disk
+                            Materialize: estimated=567,490, actual=3,042,144, loops=1
+                              Sort: estimated=567,490, actual=3,042,144, loops=1
+                                Sort: external merge, 67392 KiB, Disk
+                  Hash: estimated=200, actual=15, loops=1
+                    Cardinality error: 13.33x overestimate
+                    Hash batches: 1
+                    Peak memory: 9 KiB
+                    Subquery Scan: estimated=200, actual=15, loops=1
+                      Cardinality error: 13.33x overestimate
+                      Aggregate: estimated=200, actual=15, loops=1
+                        Cardinality error: 13.33x overestimate
+                        Peak memory: 40 KiB
+                        Merge Join: estimated=1,195,989,431, actual=1,516,524, loops=1
+                          Cardinality error: 788.64x overestimate
+                          Sort: estimated=283,745, actual=1,014,432, loops=1
+                            Sort: external merge, 11936 KiB, Disk
+                          Materialize: estimated=843,003, actual=1,516,524, loops=1
+                            Sort: estimated=843,003, actual=1,516,524, loops=1
+                              Sort: external merge, 32744 KiB, Disk
+
+===========================================================================
+FACTOR 12 | Q03
+===========================================================================
+Planning ms: 1.314
+Execution ms: 5363.97
+Root estimated rows: 201
+Root actual rows: 13
+Total estimated cost: 203965.01
+Shared blocks hit: 1005
+Shared blocks read: 40037
+Temp blocks read: 56827
+Temp blocks written: 61673
+Temp read MiB: 443.961
+Temp written MiB: 481.82
+JIT present: True
+
+--- IMPORTANT PLAN NODES ---
+Sort: estimated=201, actual=13, loops=1
+  Cardinality error: 15.46x overestimate
+  Sort: quicksort, 27 KiB, Memory
+  Hash Join: estimated=181,435, actual=1,556,196, loops=1
+    Hash: estimated=486,240, actual=486,240, loops=1
+      Hash batches: 4
+      Peak memory: 6320 KiB
+  Subquery Scan: estimated=201, actual=13, loops=1
+    Cardinality error: 15.46x overestimate
+    WindowAgg: estimated=201, actual=13, loops=1
+      Cardinality error: 15.46x overestimate
+      Incremental Sort: estimated=201, actual=13, loops=1
+        Cardinality error: 15.46x overestimate
+        WindowAgg: estimated=201, actual=13, loops=1
+          Cardinality error: 15.46x overestimate
+          Incremental Sort: estimated=201, actual=13, loops=1
+            Cardinality error: 15.46x overestimate
+            WindowAgg: estimated=201, actual=13, loops=1
+              Cardinality error: 15.46x overestimate
+              Sort: estimated=201, actual=13, loops=1
+                Cardinality error: 15.46x overestimate
+                Sort: quicksort, 26 KiB, Memory
+                Nested Loop: estimated=201, actual=13, loops=1
+                  Cardinality error: 15.46x overestimate
+                  Hash Join: estimated=201, actual=13, loops=1
+                    Cardinality error: 15.46x overestimate
+                    Aggregate: estimated=201, actual=13, loops=1
+                      Cardinality error: 15.46x overestimate
+                      Peak memory: 40 KiB
+                      Hash Join: estimated=181,435, actual=1,556,196, loops=1
+                        Hash: estimated=200, actual=1,556,196, loops=1
+                          Cardinality error: 7,780.98x underestimate
+                          Hash batches: 16
+                          Peak memory: 6145 KiB
+                          Subquery Scan: estimated=200, actual=1,556,196, loops=1
+                            Cardinality error: 7,780.98x underestimate
+                            Aggregate: estimated=200, actual=1,556,196, loops=1
+                              Cardinality error: 7,780.98x underestimate
+                              Peak memory: 8297 KiB
+                              Disk usage: 50488 KiB
+                              Hash Join: estimated=181,435, actual=1,688,280, loops=1
+                                Hash: estimated=1,664,256, actual=1,664,256, loops=1
+                                  Hash batches: 16
+                                  Peak memory: 6717 KiB
+                    Hash: estimated=12, actual=12, loops=1
+                      Hash batches: 1
+                      Peak memory: 9 KiB
+
+===========================================================================
+FACTOR 12 | Q04
+===========================================================================
+Planning ms: 1.524
+Execution ms: 5748.02
+Root estimated rows: 13000
+Root actual rows: 312
+Total estimated cost: 595281.86
+Shared blocks hit: 1645290
+Shared blocks read: 54866
+Temp blocks read: 11054
+Temp blocks written: 11092
+Temp read MiB: 86.359
+Temp written MiB: 86.656
+JIT present: True
+
+--- IMPORTANT PLAN NODES ---
+Incremental Sort: estimated=13,000, actual=312, loops=1
+  Cardinality error: 41.67x overestimate
+  Merge Join: estimated=13,000, actual=312, loops=1
+    Cardinality error: 41.67x overestimate
+    Sort: estimated=13,000, actual=312, loops=1
+      Cardinality error: 41.67x overestimate
+      Sort: quicksort, 40 KiB, Memory
+      Nested Loop: estimated=13,000, actual=312, loops=1
+        Cardinality error: 41.67x overestimate
+        Result: estimated=1,000, actual=24, loops=1
+          Cardinality error: 41.67x overestimate
+          ProjectSet: estimated=1,000, actual=24, loops=1
+            Cardinality error: 41.67x overestimate
+            Aggregate: estimated=1, actual=1, loops=1
+                Aggregate: estimated=1, actual=1, loops=3
+        Materialize: estimated=13, actual=13, loops=24
+    Sort: estimated=8,760, actual=4,044, loops=1
+      Sort: quicksort, 61 KiB, Memory
+      Subquery Scan: estimated=8,760, actual=312, loops=1
+        Cardinality error: 28.08x overestimate
+        Aggregate: estimated=8,760, actual=312, loops=1
+          Cardinality error: 28.08x overestimate
+          Peak memory: 721 KiB
+          Hash Join: estimated=1,639,344, actual=1,639,344, loops=1
+            Merge Join: estimated=1,639,344, actual=1,639,344, loops=1
+              WindowAgg: estimated=1,639,344, actual=1,639,344, loops=1
+                  Sort: estimated=683,060, actual=546,448, loops=3
+                    Sort: external merge, 31808 KiB, Disk
+            Hash: estimated=12, actual=12, loops=1
+              Hash batches: 1
+              Peak memory: 9 KiB
+
+PASS: All 12 formal plans inspected.

@@ -174,6 +174,107 @@ def main():
           independent["referenced"] - independent["matched"],
           BASELINE["orphan_ids"] * k)
 
+
+    # Golden-result scaling consistency.
+    print("\n=== GOLDEN RESULT COMPARISON ===")
+
+    identity_columns = [
+        "report_month",
+        "specialty_id",
+        "specialty_name",
+        "visit_type",
+    ]
+
+    metric_columns = [
+        "encounter_count",
+        "distinct_patients",
+        "referenced_distinct_patients",
+        "unmatched_patient_encounters",
+        "distinct_patient_gap",
+    ]
+
+    expected_columns = identity_columns + metric_columns
+
+    golden_path = (
+        Path(__file__).resolve().parent
+        / "golden/q01_factor1.csv"
+    )
+
+    golden = pd.read_csv(golden_path)
+
+    if list(golden.columns) != expected_columns:
+        raise SystemExit("Invalid Q01 golden column structure")
+
+    if list(df.columns) != expected_columns:
+        raise SystemExit("Unexpected Q01 output columns")
+
+    if len(golden) != 864:
+        raise SystemExit("Invalid Q01 golden population")
+
+    for label, frame in [
+        ("Golden", golden),
+        ("Actual", df),
+    ]:
+        if frame[identity_columns].isna().any().any():
+            raise SystemExit(f"{label}: missing identity values")
+
+        if frame.duplicated(identity_columns).any():
+            raise SystemExit(f"{label}: duplicate identities")
+
+        for column in metric_columns:
+            if (
+                not pd.api.types.is_integer_dtype(frame[column])
+                or frame[column].isna().any()
+                or (frame[column] < 0).any()
+            ):
+                raise SystemExit(
+                    f"{label}: invalid metric {column}"
+                )
+
+    expected = golden.set_index(identity_columns).sort_index()
+    observed = df.set_index(identity_columns).sort_index()
+
+    missing = expected.index.difference(observed.index)
+    unexpected = observed.index.difference(expected.index)
+
+    check("Missing golden groups", len(missing), 0)
+    check("Unexpected reporting groups", len(unexpected), 0)
+
+    if len(missing) or len(unexpected):
+        raise SystemExit("Q01 golden identity comparison failed")
+
+    expected = expected[metric_columns] * k
+    observed = observed[metric_columns]
+
+    matches = observed.eq(expected)
+
+    total_cells = matches.size
+    passed_cells = int(matches.to_numpy().sum())
+
+    for column in metric_columns:
+        check(
+            f"Golden metric: {column}",
+            int(matches[column].sum()),
+            len(expected),
+        )
+
+    for column in metric_columns:
+        mismatches = matches.index[~matches[column]]
+
+        for identity in mismatches[:10]:
+            print(
+                f"MISMATCH | {identity} | {column} | "
+                f"expected={expected.loc[identity, column]} | "
+                f"actual={observed.loc[identity, column]}"
+            )
+
+    check("Golden metric cells", passed_cells, total_cells)
+
+    print(
+        f"GOLDEN RESULT: "
+        f"{passed_cells}/{total_cells} cells passed"
+    )
+
     print("\n=== DECISION IMPACT ===")
     print("Affected groups:",
           (df.distinct_patient_gap > 0).sum())

@@ -1,0 +1,22 @@
+PASS: factor1_q01
+PASS: factor1_q02
+PASS: factor1_q03
+PASS: factor1_q04
+PASS: factor4_q01
+PASS: factor4_q02
+PASS: factor4_q03
+PASS: factor4_q04
+PASS: factor12_q01
+PASS: factor12_q02
+PASS: factor12_q03
+PASS: factor12_q04
+
+=== FORMAL ACCEPTANCE ===
+Completed scenarios: 12/12
+Timed results: 72/72
+Execution plans: 12/12
+Ledger events: 168/168
+Total returned rows verified: 26802
+Artifact checksums: PASS
+Scenario summaries: PASS
+FINAL RESULT: PASS

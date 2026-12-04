@@ -1,0 +1,61 @@
+{
+  "mode": "formal",
+  "commit": "cc322bfd5aebc2a3d53baf83478b3d7f46621ba6",
+  "order": [
+    [
+      1,
+      "q01"
+    ],
+    [
+      1,
+      "q02"
+    ],
+    [
+      1,
+      "q03"
+    ],
+    [
+      1,
+      "q04"
+    ],
+    [
+      4,
+      "q01"
+    ],
+    [
+      4,
+      "q02"
+    ],
+    [
+      4,
+      "q03"
+    ],
+    [
+      4,
+      "q04"
+    ],
+    [
+      12,
+      "q01"
+    ],
+    [
+      12,
+      "q02"
+    ],
+    [
+      12,
+      "q03"
+    ],
+    [
+      12,
+      "q04"
+    ]
+  ],
+  "warm_runs": 5,
+  "hashes": {
+    "evidence/source_checksums.sha256": "833a1a1248a3146c4691987a1d287b614f11a8acb20b5ef5ebc561a90ef0101a",
+    "evidence/baseline_queries.sha256": "c45b77e97d39707245c1f0142e68ddcbc3d6ef58e115c713c44730065bae2555",
+    "evidence/benchmark_references.json": "28c69bd86188ecd4f5615ec1268abc5d040806764d8ee79457e6153e667d6c4b",
+    "docker-compose.yml": "d946a483b3cc0931c7bd8f70f1cbb98e1c44d5683db9e6847708090ba73cd436"
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "status": "complete",
+  "manifest": {
+    "mode": "formal",
+    "commit": "cc322bfd5aebc2a3d53baf83478b3d7f46621ba6",
+    "order": [
+      [
+        1,
+        "q01"
+      ],
+      [
+        1,
+        "q02"
+      ],
+      [
+        1,
+        "q03"
+      ],
+      [
+        1,
+        "q04"
+      ],
+      [
+        4,
+        "q01"
+      ],
+      [
+        4,
+        "q02"
+      ],
+      [
+        4,
+        "q03"
+      ],
+      [
+        4,
+        "q04"
+      ],
+      [
+        12,
+        "q01"
+      ],
+      [
+        12,
+        "q02"
+      ],
+      [
+        12,
+        "q03"
+      ],
+      [
+        12,
+        "q04"
+      ]
+    ],
+    "warm_runs": 5,
+    "hashes": {
+      "evidence/source_checksums.sha256": "833a1a1248a3146c4691987a1d287b614f11a8acb20b5ef5ebc561a90ef0101a",
+      "evidence/baseline_queries.sha256": "c45b77e97d39707245c1f0142e68ddcbc3d6ef58e115c713c44730065bae2555",
+      "evidence/benchmark_references.json": "28c69bd86188ecd4f5615ec1268abc5d040806764d8ee79457e6153e667d6c4b",
+      "docker-compose.yml": "d946a483b3cc0931c7bd8f70f1cbb98e1c44d5683db9e6847708090ba73cd436"
+    }
+  },
+  "scenarios": [
+    {
+      "scenario": "factor1_q01",
+      "attempt": 1,
+      "factor": 1,
+      "query": "q01",
+      "status": "complete",
+      "cold_ms": 262.713,
+      "warm_min_ms": 262.874,
+      "warm_median_ms": 282.152,
+      "warm_max_ms": 349.007,
+      "warm_runs": 5,
+      "warm_target_met": null,
+      "cold_target_met": null
+    },
+    {
+      "scenario": "factor1_q02",
+      "attempt": 1,
+      "factor": 1,
+      "query": "q02",
+      "status": "complete",
+      "cold_ms": 3373.197,
+      "warm_min_ms": 2264.336,
+      "warm_median_ms": 2680.643,
+      "warm_max_ms": 2822.203,
+      "warm_runs": 5,
+      "warm_target_met": null,
+      "cold_target_met": null
+    },
+    {
+      "scenario": "factor1_q03",
+      "attempt": 1,
+      "factor": 1,
+      "query": "q03",
+      "status": "complete",
+      "cold_ms": 433.887,
+      "warm_min_ms": 380.606,
+      "warm_median_ms": 469.304,
+      "warm_max_ms": 508.61,
+      "warm_runs": 5,
+      "warm_target_met": null,
+      "cold_target_met": null
+    },
+    {
+      "scenario": "factor1_q04",
+      "attempt": 1,
+      "factor": 1,
+      "query": "q04",
+      "status": "complete",
+      "cold_ms": 245.04,
+      "warm_min_ms": 250.982,
+      "warm_median_ms": 273.602,
+      "warm_max_ms": 429.008,
+      "warm_runs": 5,
+      "warm_target_met": null,
+      "cold_target_met": null
+    },
+    {
+      "scenario": "factor4_q01",
+      "attempt": 1,
+      "factor": 4,
+      "query": "q01",
+      "status": "complete",
+      "cold_ms": 1625.67,
+      "warm_min_ms": 1303.718,
+      "warm_median_ms": 1358.38,
+      "warm_max_ms": 1635.246,
+      "warm_runs": 5,
+      "warm_target_met": true,
+      "cold_target_met": null
+    },
+    {
+      "scenario": "factor4_q02",
+      "attempt": 1,
+      "factor": 4,
+      "query": "q02",
+      "status": "complete",
+      "cold_ms": 8953.901,
+      "warm_min_ms": 7026.245,
+      "warm_median_ms": 7492.507,
+      "warm_max_ms": 7985.892,
+      "warm_runs": 5,
+      "warm_target_met": false,
+      "cold_target_met": null
+    },
+    {
+      "scenario": "factor4_q03",
+      "attempt": 1,
+      "factor": 4,
+      "query": "q03",
+      "status": "complete",
+      "cold_ms": 1605.772,
+      "warm_min_ms": 1674.101,
+      "warm_median_ms": 1700.284,
+      "warm_max_ms": 1772.976,
+      "warm_runs": 5,
+      "warm_target_met": true,
+      "cold_target_met": null
+    },
+    {
+      "scenario": "factor4_q04",
+      "attempt": 1,
+      "factor": 4,
+      "query": "q04",
+      "status": "complete",
+      "cold_ms": 1372.628,
+      "warm_min_ms": 1242.946,
+      "warm_median_ms": 1297.196,
+      "warm_max_ms": 1395.031,
+      "warm_runs": 5,
+      "warm_target_met": true,
+      "cold_target_met": null
+    },
+    {
+      "scenario": "factor12_q01",
+      "attempt": 1,
+      "factor": 12,
+      "query": "q01",
+      "status": "complete",
+      "cold_ms": 8484.528,
+      "warm_min_ms": 6233.059,
+      "warm_median_ms": 6369.325,
+      "warm_max_ms": 6684.91,
+      "warm_runs": 5,
+      "warm_target_met": false,
+      "cold_target_met": true
+    },
+    {
+      "scenario": "factor12_q02",
+      "attempt": 1,
+      "factor": 12,
+      "query": "q02",
+      "status": "complete",
+      "cold_ms": 25623.061,
+      "warm_min_ms": 20633.622,
+      "warm_median_ms": 21204.142,
+      "warm_max_ms": 30101.434,
+      "warm_runs": 5,
+      "warm_target_met": false,
+      "cold_target_met": false
+    },
+    {
+      "scenario": "factor12_q03",
+      "attempt": 1,
+      "factor": 12,
+      "query": "q03",
+      "status": "complete",
+      "cold_ms": 5372.144,
+      "warm_min_ms": 4964.443,
+      "warm_median_ms": 5241.002,
+      "warm_max_ms": 5431.003,
+      "warm_runs": 5,
+      "warm_target_met": false,
+      "cold_target_met": true
+    },
+    {
+      "scenario": "factor12_q04",
+      "attempt": 1,
+      "factor": 12,
+      "query": "q04",
+      "status": "complete",
+      "cold_ms": 4279.186,
+      "warm_min_ms": 4423.172,
+      "warm_median_ms": 4905.406,
+      "warm_max_ms": 5920.385,
+      "warm_runs": 5,
+      "warm_target_met": true,
+      "cold_target_met": true
+    }
+  ],
+  "finished_at": "2026-12-04T08:43:50.754886+00:00"
+}
