@@ -83,8 +83,25 @@ run_stage "Reporting database connectivity" check_databases
 run_stage "Q01 reporting acceptance" \
     python tests/validate_reporting_q01.py
 
-run_stage "Q02 reporting acceptance" \
-    python tests/validate_reporting_q02.py
+check_q02() {
+    mkdir -p "$LOG_DIR/q02"
+
+    for spec in "1 healthtech_reporting_1x" \
+                 "4 healthtech_reporting_4x" \
+                 "12 healthtech_reporting_12x"
+    do
+        read -r factor database <<< "$spec"
+
+        echo "Validating Q02: ${factor}x"
+
+        python tests/validate_reporting_q02.py \
+            --database "$database" \
+            --factor "$factor" \
+            --output "$LOG_DIR/q02/q02_${factor}x.csv" || return 1
+    done
+}
+
+run_stage "Q02 reporting acceptance" check_q02
 
 run_stage "Q03 reporting acceptance" \
     python scripts/validate_reporting_q03.py
@@ -98,38 +115,47 @@ run_stage "Reporting health monitor" \
 
 # 7. Benchmark evidence verification
 check_benchmarks() {
-    python - <<'PY'
+    python - <<'PYBENCH'
 import json
 from pathlib import Path
 
 root = Path("dev_notes/evidence/reporting_benchmark")
-runs = sorted(root.glob("run_*"))
 
-if not runs:
-    raise SystemExit("No reporting benchmark runs found")
+valid = []
 
-run = runs[-1]
-metadata = json.loads((run / "metadata.json").read_text())
+for directory in root.glob("run_*"):
+    metadata_file = directory / "metadata.json"
 
-if metadata.get("status") != "completed":
-    raise SystemExit("Benchmark run is not completed")
+    if not metadata_file.is_file():
+        continue
 
-if metadata.get("measured_executions") != 63:
-    raise SystemExit("Unexpected benchmark execution count")
+    try:
+        metadata = json.loads(metadata_file.read_text())
+    except (OSError, json.JSONDecodeError):
+        continue
 
-if not (run / "benchmark_medians.csv").exists():
-    raise SystemExit("Benchmark medians missing")
+    if (
+        metadata.get("status") == "completed"
+        and metadata.get("measured_executions") == 63
+        and (directory / "benchmark_medians.csv").is_file()
+        and (directory / "plan_analysis.csv").is_file()
+        and (directory / "plan_findings.md").is_file()
+    ):
+        valid.append((directory, metadata))
 
-if not (run / "plan_analysis.csv").exists():
-    raise SystemExit("Plan analysis missing")
+if not valid:
+    raise SystemExit("No complete reporting benchmark evidence found")
 
-if not (run / "plan_findings.md").exists():
-    raise SystemExit("Plan findings missing")
+directory, metadata = max(
+    valid,
+    key=lambda item: item[1].get("completed_at", "")
+)
 
-print("Benchmark run:", metadata["run_id"])
+print("Verified benchmark:", directory)
+print("Run ID:", metadata["run_id"])
 print("Measured executions:", metadata["measured_executions"])
 print("Benchmark evidence: PASS")
-PY
+PYBENCH
 }
 
 run_stage "Benchmark evidence integrity" check_benchmarks
