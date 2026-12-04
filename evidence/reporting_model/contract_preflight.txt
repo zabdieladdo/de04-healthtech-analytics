@@ -1,0 +1,38 @@
+BEGIN
+=== BILLING MANDATORY FIELDS ===
+ billing_rows | missing_charge | missing_paid | missing_billed_date
+--------------+----------------+--------------+---------------------
+       136612 |              0 |            0 |                   0
+(1 row)
+
+=== DIAGNOSIS INTEGRITY ===
+ diagnosis_rows | missing_primary_flag | missing_encounter_id | orphan_encounter | missing_code
+----------------+----------------------+----------------------+------------------+--------------
+         255612 |                    0 |                    0 |                0 |            0
+(1 row)
+
+=== PROCEDURE INTEGRITY ===
+ procedure_rows | missing_encounter_id | orphan_encounter | missing_code
+----------------+----------------------+------------------+--------------
+         126377 |                    0 |                0 |            0
+(1 row)
+
+=== DIAGNOSIS NORMALIZATION EVIDENCE ===
+ raw_codes | candidate_canonical_codes | equivalence_groups | conflicting_description_groups | source_rows
+-----------+---------------------------+--------------------+--------------------------------+-------------
+        37 |                        20 |                 17 |                              0 |      255612
+(1 row)
+
+=== PROCEDURE DIMENSION EVIDENCE ===
+ distinct_codes | distinct_code_description_pairs
+----------------+---------------------------------
+             15 |                              15
+(1 row)
+
+=== EXACT FINANCIAL RECONCILIATION TARGET ===
+ billing_rows | total_charges |  total_paid  | charge_payment_difference
+--------------+---------------+--------------+---------------------------
+       136612 |  265274207.01 | 183612932.65 |               81661274.36
+(1 row)
+
+COMMIT
