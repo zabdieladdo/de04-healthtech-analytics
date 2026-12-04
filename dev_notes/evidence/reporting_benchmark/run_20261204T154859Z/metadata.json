@@ -1,0 +1,46 @@
+{
+  "run_id": "20261204T154859Z",
+  "git_commit": "95a115f92c086b6bd4b030c9ddc2d4e5755801bb",
+  "started_at": "2026-12-04T15:48:59.762282+00:00",
+  "warmups": 1,
+  "measured_repetitions": 3,
+  "timeout_seconds": 600,
+  "databases": {
+    "healthtech_reporting_1x": {
+      "database": "healthtech_reporting_1x",
+      "postgres_version": "16.15 (Debian 16.15-1.pgdg13+2)",
+      "database_size_bytes": 185785367,
+      "shared_buffers": "128MB",
+      "work_mem": "4MB",
+      "effective_cache_size": "4GB",
+      "max_parallel_workers": "8",
+      "max_parallel_workers_per_gather": "2",
+      "jit": "on"
+    },
+    "healthtech_reporting_4x": {
+      "database": "healthtech_reporting_4x",
+      "postgres_version": "16.15 (Debian 16.15-1.pgdg13+2)",
+      "database_size_bytes": 706296855,
+      "shared_buffers": "128MB",
+      "work_mem": "4MB",
+      "effective_cache_size": "4GB",
+      "max_parallel_workers": "8",
+      "max_parallel_workers_per_gather": "2",
+      "jit": "on"
+    },
+    "healthtech_reporting_12x": {
+      "database": "healthtech_reporting_12x",
+      "postgres_version": "16.15 (Debian 16.15-1.pgdg13+2)",
+      "database_size_bytes": 2078309399,
+      "shared_buffers": "128MB",
+      "work_mem": "4MB",
+      "effective_cache_size": "4GB",
+      "max_parallel_workers": "8",
+      "max_parallel_workers_per_gather": "2",
+      "jit": "on"
+    }
+  },
+  "status": "completed",
+  "completed_at": "2026-12-04T15:53:45.078781+00:00",
+  "measured_executions": 63
+}

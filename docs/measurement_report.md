@@ -235,20 +235,83 @@ validation across all three workload sizes.
 - Production concurrency and contractual SLA compliance
   have not been established.
 
-## 11. Reporting-layer comparison
+## 11. Reporting-layer performance comparison
 
-Pending implementation.
+The reporting-layer implementation was subsequently measured
+using the same three workload scales: 1x, 4x and 12x.
 
-Use equivalent query definitions, workload sizes,
-resource settings and measurement methodology.
+This is a separate benchmark from the frozen original
+baseline measurement in Sections 5-10.
 
-Measure:
-- Before/after query latency.
-- Engineering target achievement.
-- Correctness equivalence.
-- Refresh duration.
-- Storage overhead.
-- Data freshness and operational trade-offs.
+### 11.1 Measurement methodology
+
+- PostgreSQL 16.15.
+- One warm-up per scenario.
+- Three measured repetitions per scenario.
+- Seven query variants at each dataset scale.
+- 63 measured executions in total.
+- Median execution time used for comparison.
+- Execution plans captured separately.
+- Database settings and benchmark metadata preserved.
+
+### 11.2 Reporting benchmark results
+
+Median execution time in milliseconds:
+
+| Query variant | 1x | 4x | 12x |
+|---|---:|---:|---:|
+| Q01 standard | 276.586 | 1321.286 | 4508.616 |
+| Q02 support 0.001 | 1294.621 | 3749.326 | 11722.995 |
+| Q02 support 0.01 | 1190.042 | 3670.382 | 10103.089 |
+| Q03 planned=true | 421.857 | 1907.022 | 5825.524 |
+| Q03 planned=false | 527.994 | 1874.301 | 5767.407 |
+| Q04 as_recorded | 622.048 | 1094.938 | 5346.984 |
+| Q04 net | 503.665 | 1050.818 | 3536.425 |
+
+### 11.3 Execution-plan findings
+
+Q02 is the most expensive reporting query at 12x.
+Its execution plan shows substantial intermediate joins,
+hash operations and sorting, with temporary block writes.
+
+Q03 exhibits significant join cardinality underestimation
+and temporary storage activity in its aggregation and
+window-processing stages.
+
+Q04 processes over 1.6 million billing records at 12x.
+Its plan shows expensive joins and aggregation, alongside
+a substantial estimated-versus-actual row discrepancy.
+
+Q01 also scales with the larger encounter population,
+with aggregation and temporary storage activity.
+
+Detailed findings are preserved in:
+dev_notes/evidence/reporting_benchmark/run_20261204T154859Z/plan_findings.md
+
+### 11.4 Interpretation
+
+The reporting benchmark establishes measured execution
+performance for the implemented reporting model.
+
+It does not establish production SLA compliance or a
+controlled before-and-after performance improvement.
+
+The original and reporting benchmark results must not
+be interpreted as a direct performance comparison
+without accounting for their separate measurement
+conditions and query definitions.
+
+### 11.5 Recommended optimization work
+
+1. Investigate Q02 intermediate join cardinality.
+2. Evaluate Q03 hash operations and window processing.
+3. Investigate Q04 aggregation and planner estimates.
+4. Evaluate PostgreSQL statistics and ANALYZE coverage.
+5. Test proposed changes against frozen correctness
+   references before accepting performance improvements.
+6. Repeat benchmarks under identical conditions.
+
+No unverified optimization is included in this release.
 
 ## 12. Evidence references
 
@@ -270,5 +333,11 @@ Reviewer-accessible evidence:
 - evidence/benchmark_references.json
 - evidence/baseline_queries.sha256
 - evidence/source_checksums.sha256
+
+- dev_notes/evidence/reporting_benchmark/run_20261204T154859Z/metadata.json
+- dev_notes/evidence/reporting_benchmark/run_20261204T154859Z/benchmark_medians.csv
+- dev_notes/evidence/reporting_benchmark/run_20261204T154859Z/benchmark_results.csv
+- dev_notes/evidence/reporting_benchmark/run_20261204T154859Z/plan_analysis.csv
+- dev_notes/evidence/reporting_benchmark/run_20261204T154859Z/plan_findings.md
 
 Raw query-result files and database backups remain local.
