@@ -1,125 +1,143 @@
-# DE04 — HealthTech Analytics
+# DE-04 — HealthTech Analytics Reporting Platform
 
 ## Project overview
 
-An AmaliTech Data Engineering engagement to design,
-implement and evaluate a PostgreSQL reporting layer
-for HealthTech Analytics.
+This project designs, implements and evaluates a PostgreSQL reporting layer for HealthTech Analytics. The reporting layer answers four management questions while keeping the clinical source schema unchanged.
 
-## Business context
+1. Monthly encounter volume and distinct patients by specialty and visit type.
+2. Diagnosis/procedure combinations.
+3. Thirty-day readmission rates by specialty.
+4. Monthly billing charges and recorded payments by specialty.
 
-The clinical database is designed for recording patient
-care, but analytical reporting interferes with clinical
-operations.
+## Architecture
 
-The reporting layer must support leadership decisions
-without modifying the clinical source system.
+The solution uses PostgreSQL 16 and a separate `reporting` schema containing dimensions, encounter and billing facts, and diagnosis/procedure bridge tables. Supporting relations retain provider assignment snapshots and evidence, refresh audit records, and data-quality exceptions.
 
-## Business questions
+The encounter fact grain is one row per source encounter. The billing fact grain is one row per source billing record. Keeping these grains separate prevents billing amounts from being multiplied by multiple clinical associations.
 
-1. Monthly encounter volumes and distinct patients
-   by specialty and visit type.
-2. Common diagnosis and procedure combinations.
-3. Thirty-day patient readmission rates by specialty.
-4. Monthly revenue by specialty.
+Provider department history is represented using recorded observations and explicitly labelled inference. Missing or conflicting historical evidence is not silently converted into verified fact.
 
-## Constraints
+## Repository layout
 
-- PostgreSQL 16.15.
-- One CPU.
-- 1 GB container memory.
-- shared_buffers = 128MB.
-- No new infrastructure or products.
-- Clinical source remains untouched.
-- Provider department history must be tracked.
-- Performance claims must be supported by measurements.
-- Database passwords must remain in an ignored .env file.
+- `sql/` — baseline, diagnostic, reporting migration, query and refresh SQL.
+- `scripts/` — refresh, validation, health-monitoring and benchmark utilities.
+- `tests/` — independent and reporting acceptance tests.
+- `docs/` — reporting model, measurement report, findings, ADRs, diagrams, client memo, improvement proposal and storage recommendation.
+- `evidence/` — reviewer-facing checksums and selected validation/benchmark evidence.
+- `dev_notes/` — working notes and detailed local evidence; not part of the committed deliverable set.
+- `docker-compose.yml` — local PostgreSQL service definition.
+- `.env.example` — environment-variable template.
 
-## Development environment
+## Prerequisites
 
-- Windows with Ubuntu WSL2.
-- Visual Studio Code.
-- Docker Desktop.
-- Docker Engine 29.9.3.
-- Docker Compose v5.7.0.
-- Python 3.14.4.
+- Docker Desktop or Docker Engine with Docker Compose.
+- Python 3.14 (the development environment used for the recorded acceptance run).
+- The original lab resource files mounted at `M04_Resources/` when initializing a fresh clinical database.
+- A local `.env` file containing a locally chosen `POSTGRES_PASSWORD` and optional `POSTGRES_PORT`.
 
-## Project organization
+Never commit or distribute `.env`. Create it locally from `.env.example` and supply a new local password.
 
-- M04_Resources/ — original, untouched lab resources.
-- sql/ — analytical and reporting SQL.
-- decisions/ — architecture decision records.
-- docs/ — final assessed documents.
-- diagrams/ — entity relationship diagrams.
-- evidence/ — measurements and verification results.
-- scripts/ — supporting scripts.
-- generated/ — scaled datasets.
-- docker-compose.yml — local database configuration.
-- .env.example — environment variable template.
-- .env — private database credentials.
+## Local setup
 
-## Setup
+From the repository root:
 
-### Prerequisites
+```bash
+cp .env.example .env
+# Edit .env and set POSTGRES_PASSWORD to a new local password.
+docker compose config --quiet
+docker compose up -d
+docker compose ps
+```
 
-- Docker Desktop or Docker Engine with Compose.
-- Original HealthTech resources in M04_Resources/.
+The Compose service binds PostgreSQL to localhost and applies the documented one-CPU, 1-GiB memory and 128-MB shared-buffer settings.
 
-### Start the database
+### Python environment
 
-Copy .env.example to .env and configure a local password.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
 
-    docker compose config --quiet
-    docker compose up -d
-    docker compose ps
+Install any additional test dependencies required by the relevant test modules if they are not already present in the environment.
 
-The PostgreSQL service must report healthy.
+## Running the project
 
-### Verified server environment
+### Master acceptance runner
 
-| Setting | Value |
-|---|---|
-| PostgreSQL | 16.15 |
-| CPU | 1 |
-| Memory | 1 GiB |
-| Shared buffers | 128MB |
-| Host port | 5436 |
+```bash
+./scripts/run_de04.sh
+```
 
-## Documentation
+The runner compiles Python files, checks Docker/database connectivity, runs Q01–Q04 reporting acceptance validators, checks reporting health, verifies benchmark evidence, checks required documentation and runs `git diff --check`.
 
-Final assessed documentation will be added as the project progresses.
+The runner expects the reporting databases and their evidence to have already been prepared. It does **not** initialize source data, recreate databases, run the reporting refresh, or repeat the 63-execution benchmark.
 
-## Project status
+Its log is written under `dev_notes/evidence/final_acceptance/`.
 
-PostgreSQL environment verified. Clinical data loaded successfully.
+### Reporting refresh
 
-Database measurements and design decisions have not
-yet been validated.
+After the source and reporting databases have been prepared according to the project setup and migration/refresh procedures, use:
 
-### Initialize the local clinical extract
+```bash
+python scripts/refresh_reporting.py --help
+```
 
-Run these commands from the project root:
+Follow the script's supported arguments and the reporting model/refresh contracts. Do not run schema-reset or source-load operations against a database containing data that must be preserved.
 
-    docker compose exec -T db psql -X -v ON_ERROR_STOP=1 -U healthtech -d healthtech -f /lab/schema.sql
+### Individual acceptance validators
 
-    docker compose exec -T db psql -X -v ON_ERROR_STOP=1 -U healthtech -d healthtech -f /lab/load.sql
+```bash
+python tests/validate_reporting_q01.py
+python tests/validate_reporting_q02.py --help
+python scripts/validate_reporting_q03.py
+python tests/validate_reporting_q04.py
+python scripts/check_reporting_health.py
+```
 
-Warning: schema.sql resets the clinical schema.
-Only execute it against the disposable local lab database.
+Q02 requires explicit database, factor and output arguments. Use `--help` for the exact interface.
 
-### Verify the initial data load
+### Benchmarks
 
-| Table | Measured rows |
-|---|---:|
-| Specialties | 12 |
-| Departments | 33 |
-| Providers | 318 |
-| Patients | 40,520 |
-| Encounters | 138,688 |
-| Diagnoses | 255,612 |
-| Procedures | 126,377 |
-| Billing | 136,612 |
-| Total | 698,172 |
+The reporting benchmark runner is:
 
-These counts represent the original supplied clinical
-extract before scaling.
+```bash
+python scripts/benchmark_reporting.py --help
+```
+
+Benchmark runs are expensive and are not part of the default master acceptance run. Preserve the run metadata, medians, raw results and plan analysis together. The recorded reporting benchmark contains 63 measured executions across 1x, 4x and 12x scales.
+
+## Recorded verification
+
+The supplied project archive includes a master acceptance log reporting 12 passed stages and zero failed stages. The recorded run includes successful Q01–Q04 reporting validation, reporting database connectivity, reporting health checks and benchmark-evidence verification.
+
+These are results from the supplied development environment and existing databases. They do not prove a fresh installation from this archive, production concurrency, contractual SLA compliance, or independent hardware isolation.
+
+## Performance and operational limitations
+
+- Q02 is the most expensive reporting query at 12x in the recorded reporting benchmark.
+- Query-plan analysis identifies expensive intermediate joins, sorting, temporary storage activity and cardinality-estimation errors.
+- The reporting benchmark is not a controlled before/after speedup comparison against the clinical workload.
+- The database's reporting schema shares CPU, memory and storage resources with the same PostgreSQL instance.
+- Provider history cannot be independently verified where source history is absent.
+- Orphan billing records are retained and reported; their financial materiality is not established.
+- Q04 amounts are charges and recorded payments, not confirmed recognized revenue. Finance must approve currency, period and revenue-recognition definitions.
+- Suspected duplicate billing records are presented as an explicit hypothetical policy, not an approved financial adjustment.
+- Monitoring thresholds are initial policies, not approved production SLAs.
+
+## Key documentation
+
+- `docs/reporting_model.md` — model and refresh contracts.
+- `docs/data_findings.md` — source-data investigation.
+- `docs/measurement_report.md` — measurement methodology, results and limitations.
+- `docs/benchmark_contract.md` — formal benchmark contract.
+- `docs/adr/` — architecture decisions.
+- `docs/client_memo.md` — client delivery memo.
+- `docs/nosql_storage_recommendation.md` — final storage recommendation.
+- `docs/improvement.md` — reporting health-monitoring improvement.
+- `docs/diagrams/` — clinical and combined ERD exports.
+
+## Submission and reproducibility notes
+
+The submitted source archive must not contain `.env`, passwords, private keys, local virtual environments or cache files. The original lab resources are not included in this review archive; obtain them from the authorized course materials before attempting a fresh source-database initialization. The course `templates.md` should be checked separately against the final deliverables before submission.
