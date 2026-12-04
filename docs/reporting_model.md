@@ -4,7 +4,7 @@
 
 - Date: 2026-12-04
 - Phase: 04 — Reporting model
-- Status: Design specification accepted; implementation pending
+- Status: Implemented and validated in the supplied development environment; production deployment remains subject to operational approval
 - Database: PostgreSQL 16.15
 - Reporting schema: reporting
 - Decision references: D-MODEL-01 through D-MODEL-05

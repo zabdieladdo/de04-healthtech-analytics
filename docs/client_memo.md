@@ -131,11 +131,9 @@ These measurements are reporting-layer timings, not a direct controlled before-a
 
 The three reporting refreshes completed successfully, with successful reconciliation recorded in each database.
 
-Q01, Q02 and Q04 reporting acceptance checks passed.
+Q01, Q02, Q03 and Q04 reporting acceptance checks passed in the final master acceptance run. Q03's planned-included result also passed the frozen 1x golden comparison in that run. The acceptance log is retained under `dev_notes/evidence/final_acceptance/`.
 
-Q03 passed its reporting-group, policy, scale-invariance and headline-selection checks, but one comparison against the frozen 1x planned-included golden result failed.
-
-That discrepancy remains an outstanding acceptance item and should be reconciled before claiming complete frozen-reference equivalence for Q03.
+The master acceptance run completed with 12 passed stages and zero failed stages. This is evidence from the supplied development environment and existing reporting databases, not a fresh-install or production-SLA guarantee.
 
 Financial reporting also remains subject to confirmation of the organization's revenue-recognition rules, currency assumptions and treatment of suspected duplicate billing records.
 
@@ -145,7 +143,7 @@ I recommend the following actions:
 
 1. Retain PostgreSQL and continue using the separate reporting schema.
 2. Keep the clinical schema unchanged.
-3. Investigate and resolve the remaining Q03 frozen-golden discrepancy.
+3. Preserve the Q03 frozen-golden comparison in regression testing.
 4. Prioritize Q02 performance investigation.
 5. Establish an agreed reporting latency budget and refresh schedule.
 6. Confirm financial definitions with Finance before treating reporting amounts as recognized revenue.
@@ -163,7 +161,7 @@ The implementation does not establish:
 - Production concurrency or contractual SLA compliance.
 - Financial materiality of orphan billing records.
 - Confirmed revenue-recognition policy.
-- Full frozen-golden equivalence for Q03 until its outstanding discrepancy is resolved.
+- Production concurrency, contractual SLA compliance and fresh-environment reproducibility.
 
 These should remain explicit operational and acceptance considerations.
 
@@ -173,6 +171,6 @@ The engagement has delivered a documented PostgreSQL reporting architecture, imp
 
 The design provides a foundation for leadership reporting without modifying the clinical source schema.
 
-The next stage should focus on closing the outstanding Q03 acceptance issue, improving the expensive analytical workloads, and establishing operational monitoring and agreed service expectations.
+The next stage should focus on improving expensive analytical workloads, validating the deployment in a clean environment, and establishing operational monitoring and agreed service expectations.
 
 **Submitted for review and approval.**

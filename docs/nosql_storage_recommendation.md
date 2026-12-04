@@ -28,7 +28,7 @@ It includes:
 
 This model preserves source identifiers, supports reconciliation and avoids multiplying billing amounts when encounters have multiple diagnoses or procedures.
 
-The implementation was tested against three dataset scales: 1x, 4x and 12x. All three reporting refreshes completed successfully, and the four reporting queries passed their respective acceptance checks, subject to the documented Q03 frozen-golden discrepancy.
+The implementation was tested against three dataset scales: 1x, 4x and 12x. All three reporting refreshes completed successfully, and the four reporting queries passed their respective acceptance checks, with the final master acceptance run reporting all 12 stages passed, including Q03's frozen-golden comparison.
 
 ## 3. Evaluation of NoSQL
 
