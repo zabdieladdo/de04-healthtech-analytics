@@ -61,3 +61,6 @@ dev_notes/
 
 # Sanitized benchmark summary
 !evidence/benchmark/scenario_summary.csv
+
+# Version-controlled reporting reference data
+# (explicitly force-added despite the global CSV exclusion)
