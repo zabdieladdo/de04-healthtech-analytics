@@ -1,0 +1,13 @@
+scenario,attempt,factor,query,status,cold_ms,warm_min_ms,warm_median_ms,warm_max_ms,warm_runs,warm_target_met,cold_target_met
+factor1_q01,1,1,q01,complete,262.713,262.874,282.152,349.007,5,,
+factor1_q02,1,1,q02,complete,3373.197,2264.336,2680.643,2822.203,5,,
+factor1_q03,1,1,q03,complete,433.887,380.606,469.304,508.61,5,,
+factor1_q04,1,1,q04,complete,245.04,250.982,273.602,429.008,5,,
+factor4_q01,1,4,q01,complete,1625.67,1303.718,1358.38,1635.246,5,True,
+factor4_q02,1,4,q02,complete,8953.901,7026.245,7492.507,7985.892,5,False,
+factor4_q03,1,4,q03,complete,1605.772,1674.101,1700.284,1772.976,5,True,
+factor4_q04,1,4,q04,complete,1372.628,1242.946,1297.196,1395.031,5,True,
+factor12_q01,1,12,q01,complete,8484.528,6233.059,6369.325,6684.91,5,False,True
+factor12_q02,1,12,q02,complete,25623.061,20633.622,21204.142,30101.434,5,False,False
+factor12_q03,1,12,q03,complete,5372.144,4964.443,5241.002,5431.003,5,False,True
+factor12_q04,1,12,q04,complete,4279.186,4423.172,4905.406,5920.385,5,True,True

@@ -58,3 +58,6 @@ dev_notes/
 !tests/golden/scaling_metrics_factor1.csv
 
 !tests/golden/q01_factor1.csv
+
+# Sanitized benchmark summary
+!evidence/benchmark/scenario_summary.csv
